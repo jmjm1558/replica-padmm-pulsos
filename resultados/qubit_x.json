@@ -1,0 +1,282 @@
+[
+ {
+  "semilla": 20,
+  "metodo": "GRAPE",
+  "fidelidad": 0.9960152455067347,
+  "tv": 2.027523454638277,
+  "exceso": 0.4733777409497114
+ },
+ {
+  "semilla": 20,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999994277999,
+  "tv": 2.037871275779011,
+  "exceso": 0.5090787934468911
+ },
+ {
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9823653524165016,
+  "tv": 0.9758851950035969,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9979734393250765,
+  "tv": 1.1372237673966406,
+  "exceso": 1.232595164407831e-32
+ },
+ {
+  "semilla": 21,
+  "metodo": "GRAPE",
+  "fidelidad": 0.973102644672316,
+  "tv": 1.7532156828261756,
+  "exceso": 0.40445679438320403
+ },
+ {
+  "semilla": 21,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999999573108,
+  "tv": 1.7858708397240868,
+  "exceso": 0.4984847128299358
+ },
+ {
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.8603655303494986,
+  "tv": 0.7245863103880263,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9928265251579109,
+  "tv": 1.0550576935416978,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 22,
+  "metodo": "GRAPE",
+  "fidelidad": 0.9364051209647012,
+  "tv": 1.8145763890900457,
+  "exceso": 0.3751679444147557
+ },
+ {
+  "semilla": 22,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999999952645,
+  "tv": 1.855285917374895,
+  "exceso": 0.511458816104045
+ },
+ {
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.47471490517799936,
+  "tv": 0.42773563811820053,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9837603719288517,
+  "tv": 0.9767639110623865,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 23,
+  "metodo": "GRAPE",
+  "fidelidad": 0.9721937600067585,
+  "tv": 1.9840480641118021,
+  "exceso": 0.44826688530573133
+ },
+ {
+  "semilla": 23,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999939001238,
+  "tv": 2.005521618083283,
+  "exceso": 0.5418030043573258
+ },
+ {
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.5521784927125538,
+  "tv": 0.46601910451925527,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9916812999088576,
+  "tv": 1.031226805699662,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 24,
+  "metodo": "GRAPE",
+  "fidelidad": 0.015304312988656555,
+  "tv": 1.9658401010549624,
+  "exceso": 0.03738869852924862
+ },
+ {
+  "semilla": 24,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999999999978,
+  "tv": 2.9969587267687783,
+  "exceso": 4.337308239210204
+ },
+ {
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 1.935823071645945e-11,
+  "tv": 1.1375375840052626e-05,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 3.3161580968601536e-11,
+  "tv": 2.494643582356017e-05,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 25,
+  "metodo": "GRAPE",
+  "fidelidad": 0.9369252197174884,
+  "tv": 1.6612973217101499,
+  "exceso": 0.42451152881399734
+ },
+ {
+  "semilla": 25,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999999838574,
+  "tv": 1.6859276106185614,
+  "exceso": 0.5898430216841817
+ },
+ {
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.014464163983098728,
+  "tv": 0.04859583381990323,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.977558003650794,
+  "tv": 0.9348135340904267,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 26,
+  "metodo": "GRAPE",
+  "fidelidad": 0.9286159879374282,
+  "tv": 2.00354968993725,
+  "exceso": 0.3860810878939397
+ },
+ {
+  "semilla": 26,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999999958762,
+  "tv": 2.042650231244978,
+  "exceso": 0.5415373589779997
+ },
+ {
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.49883314077740865,
+  "tv": 0.4182114891851619,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9805601585280291,
+  "tv": 0.9409953632243576,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 27,
+  "metodo": "GRAPE",
+  "fidelidad": 0.9840387905465248,
+  "tv": 1.8932673371726154,
+  "exceso": 0.4043639702898213
+ },
+ {
+  "semilla": 27,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999949221183,
+  "tv": 7.448023741512083,
+  "exceso": 74.24505711930173
+ },
+ {
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.945120574688272,
+  "tv": 0.8780968114958899,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9955205912382644,
+  "tv": 1.1049332297613608,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 28,
+  "metodo": "GRAPE",
+  "fidelidad": 0.9537605367792937,
+  "tv": 1.8700795194828688,
+  "exceso": 0.39603327488660756
+ },
+ {
+  "semilla": 28,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999981132006,
+  "tv": 1.9068163466286692,
+  "exceso": 0.5108745918575145
+ },
+ {
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.4589093988154098,
+  "tv": 0.4130830974545197,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9871421581205345,
+  "tv": 1.0083598275711185,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 29,
+  "metodo": "GRAPE",
+  "fidelidad": 0.25214222820586074,
+  "tv": 1.6494309334402422,
+  "exceso": 0.09731124381372304
+ },
+ {
+  "semilla": 29,
+  "metodo": "L-BFGS-B",
+  "fidelidad": 0.9999999977098097,
+  "tv": 1.7524795274335805,
+  "exceso": 0.5379732129713364
+ },
+ {
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 8.111279316595747e-12,
+  "tv": 4.836974882997539e-06,
+  "exceso": 0.0
+ },
+ {
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.23126171814083166,
+  "tv": 0.2602128713571584,
+  "exceso": 0.0
+ }
+]
