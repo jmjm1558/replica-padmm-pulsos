@@ -1,0 +1,1122 @@
+[
+ {
+  "wc": 0.5,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.8851449957686013,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9089574912139206,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.6554895767718887,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9028546902604377,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 7.662364493614531e-12,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.88429058304278,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.11694248212517307,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9005175511869922,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 1.0285146915533284e-14,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 8.912562987936136e-15,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.4599403489443647,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.8934578198140216,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.19973453029351737,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.8872706677607951,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.6926533400751043,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9055114814615469,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 1.0644458266674767e-12,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.8904337732095288,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 5.398006041267769e-15,
+  "tv": 0.0
+ },
+ {
+  "wc": 0.5,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 2.526340638975467e-12,
+  "tv": 0.0
+ },
+ {
+  "wc": 1.8,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9823653524165016,
+  "tv": 0.9758851950035969
+ },
+ {
+  "wc": 1.8,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9979734393250765,
+  "tv": 1.1372237673966406
+ },
+ {
+  "wc": 1.8,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.8603655303494986,
+  "tv": 0.7245863103880263
+ },
+ {
+  "wc": 1.8,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9928265251579109,
+  "tv": 1.0550576935416978
+ },
+ {
+  "wc": 1.8,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.47471490517799936,
+  "tv": 0.42773563811820053
+ },
+ {
+  "wc": 1.8,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9837603719288517,
+  "tv": 0.9767639110623865
+ },
+ {
+  "wc": 1.8,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.5521784927125538,
+  "tv": 0.46601910451925527
+ },
+ {
+  "wc": 1.8,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9916812999088576,
+  "tv": 1.031226805699662
+ },
+ {
+  "wc": 1.8,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 1.935823071645945e-11,
+  "tv": 1.1375375840052626e-05
+ },
+ {
+  "wc": 1.8,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 3.3161580968601536e-11,
+  "tv": 2.494643582356017e-05
+ },
+ {
+  "wc": 1.8,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.014464163983098728,
+  "tv": 0.04859583381990323
+ },
+ {
+  "wc": 1.8,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.977558003650794,
+  "tv": 0.9348135340904267
+ },
+ {
+  "wc": 1.8,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.49883314077740865,
+  "tv": 0.4182114891851619
+ },
+ {
+  "wc": 1.8,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9805601585280291,
+  "tv": 0.9409953632243576
+ },
+ {
+  "wc": 1.8,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.945120574688272,
+  "tv": 0.8780968114958899
+ },
+ {
+  "wc": 1.8,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9955205912382644,
+  "tv": 1.1049332297613608
+ },
+ {
+  "wc": 1.8,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.4589093988154098,
+  "tv": 0.4130830974545197
+ },
+ {
+  "wc": 1.8,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9871421581205345,
+  "tv": 1.0083598275711185
+ },
+ {
+  "wc": 1.8,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 8.111279316595747e-12,
+  "tv": 4.836974882997539e-06
+ },
+ {
+  "wc": 1.8,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.23126171814083166,
+  "tv": 0.2602128713571584
+ },
+ {
+  "wc": 3.0,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9860561517549421,
+  "tv": 1.103877792897292
+ },
+ {
+  "wc": 3.0,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9988930065035889,
+  "tv": 1.2282242461292312
+ },
+ {
+  "wc": 3.0,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.8937592442503477,
+  "tv": 0.8960085629872169
+ },
+ {
+  "wc": 3.0,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9953041734097826,
+  "tv": 1.1787042805714194
+ },
+ {
+  "wc": 3.0,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.8365687943247038,
+  "tv": 0.8303478942014545
+ },
+ {
+  "wc": 3.0,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9899681858705409,
+  "tv": 1.1259394141215529
+ },
+ {
+  "wc": 3.0,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.9083526625583074,
+  "tv": 0.9307396303853811
+ },
+ {
+  "wc": 3.0,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9953898651836224,
+  "tv": 1.1815644965587386
+ },
+ {
+  "wc": 3.0,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 2.3493573489147554e-11,
+  "tv": 0.00010007828167255243
+ },
+ {
+  "wc": 3.0,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 4.065355229913027e-13,
+  "tv": 8.567851177508096e-05
+ },
+ {
+  "wc": 3.0,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.5359425163536071,
+  "tv": 0.5596663991405252
+ },
+ {
+  "wc": 3.0,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.987374857624083,
+  "tv": 1.119575810932126
+ },
+ {
+  "wc": 3.0,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.794815269956115,
+  "tv": 0.7629103683308994
+ },
+ {
+  "wc": 3.0,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9886482898866964,
+  "tv": 1.1069210317451872
+ },
+ {
+  "wc": 3.0,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.9551173254132468,
+  "tv": 1.0257735533117072
+ },
+ {
+  "wc": 3.0,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9971939910419112,
+  "tv": 1.2184067680570134
+ },
+ {
+  "wc": 3.0,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.5184894792024083,
+  "tv": 0.5483556745241791
+ },
+ {
+  "wc": 3.0,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9906291355950991,
+  "tv": 1.134685108175642
+ },
+ {
+  "wc": 3.0,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 0.00017265053907102742,
+  "tv": 0.007380905651308348
+ },
+ {
+  "wc": 3.0,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.28836992035118425,
+  "tv": 0.37475057689770014
+ },
+ {
+  "wc": 4.5,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9872694513116258,
+  "tv": 1.137986706638177
+ },
+ {
+  "wc": 4.5,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9991017002521552,
+  "tv": 1.2415412134144808
+ },
+ {
+  "wc": 4.5,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.9286465023513928,
+  "tv": 1.0012400369659296
+ },
+ {
+  "wc": 4.5,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.996147374726986,
+  "tv": 1.218884392669798
+ },
+ {
+  "wc": 4.5,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.833904700762271,
+  "tv": 0.8766141933871567
+ },
+ {
+  "wc": 4.5,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9911673182902844,
+  "tv": 1.175164828824032
+ },
+ {
+  "wc": 4.5,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.9105617153928038,
+  "tv": 0.9739327648725742
+ },
+ {
+  "wc": 4.5,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9959067898285578,
+  "tv": 1.2131488932677152
+ },
+ {
+  "wc": 4.5,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 6.8086700652093655e-15,
+  "tv": 0.0002500514842876628
+ },
+ {
+  "wc": 4.5,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 1.5745134481360693e-11,
+  "tv": 0.00015956419815180118
+ },
+ {
+  "wc": 4.5,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.7516481885640922,
+  "tv": 0.7849900408311602
+ },
+ {
+  "wc": 4.5,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9902201896740689,
+  "tv": 1.181691630760186
+ },
+ {
+  "wc": 4.5,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.7729419202272252,
+  "tv": 0.7851680432736549
+ },
+ {
+  "wc": 4.5,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9899394987618962,
+  "tv": 1.1523799648427426
+ },
+ {
+  "wc": 4.5,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.9542008425209796,
+  "tv": 1.0560110856135956
+ },
+ {
+  "wc": 4.5,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9974888869749914,
+  "tv": 1.2344214483707585
+ },
+ {
+  "wc": 4.5,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.5230943595784934,
+  "tv": 0.5786997536079584
+ },
+ {
+  "wc": 4.5,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9915490337160605,
+  "tv": 1.1658083273303723
+ },
+ {
+  "wc": 4.5,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 0.024164649448472915,
+  "tv": 0.10528570926323885
+ },
+ {
+  "wc": 4.5,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.1224068096211698,
+  "tv": 0.24642424386230444
+ },
+ {
+  "wc": 6.0,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9894921921705871,
+  "tv": 1.1644123638278825
+ },
+ {
+  "wc": 6.0,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.999229579837754,
+  "tv": 1.2590707932561855
+ },
+ {
+  "wc": 6.0,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.9230086573754889,
+  "tv": 1.0096565287677262
+ },
+ {
+  "wc": 6.0,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9964005784809468,
+  "tv": 1.2305936486969855
+ },
+ {
+  "wc": 6.0,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.8530312931659936,
+  "tv": 0.9143500351699848
+ },
+ {
+  "wc": 6.0,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9918977036945105,
+  "tv": 1.1895955484614908
+ },
+ {
+  "wc": 6.0,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.8957705171953347,
+  "tv": 0.9577996540025888
+ },
+ {
+  "wc": 6.0,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9960126990293229,
+  "tv": 1.2087122216550112
+ },
+ {
+  "wc": 6.0,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 2.2352745937469624e-10,
+  "tv": 0.0008320616377100565
+ },
+ {
+  "wc": 6.0,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 1.930015545819146e-11,
+  "tv": 0.0005782033786565071
+ },
+ {
+  "wc": 6.0,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.8043156133110408,
+  "tv": 0.8640528872087402
+ },
+ {
+  "wc": 6.0,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9911564749068998,
+  "tv": 1.2066523443112547
+ },
+ {
+  "wc": 6.0,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.7763347368659965,
+  "tv": 0.8032228687917686
+ },
+ {
+  "wc": 6.0,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9904050069307817,
+  "tv": 1.1543887113922127
+ },
+ {
+  "wc": 6.0,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.9553785851778281,
+  "tv": 1.0622117383153344
+ },
+ {
+  "wc": 6.0,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9976891653482014,
+  "tv": 1.2233028122519223
+ },
+ {
+  "wc": 6.0,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.6635772924795779,
+  "tv": 0.7128124645267239
+ },
+ {
+  "wc": 6.0,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9924316373366939,
+  "tv": 1.182302043262095
+ },
+ {
+  "wc": 6.0,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 0.00028070652069497637,
+  "tv": 0.024708573136545068
+ },
+ {
+  "wc": 6.0,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.48930830917223156,
+  "tv": 0.5814094825061082
+ },
+ {
+  "wc": 8.0,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9905068104490591,
+  "tv": 1.1575677662851014
+ },
+ {
+  "wc": 8.0,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9993054895436627,
+  "tv": 1.2393050678918907
+ },
+ {
+  "wc": 8.0,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.936418449776501,
+  "tv": 1.0218461765499538
+ },
+ {
+  "wc": 8.0,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9966589171499588,
+  "tv": 1.1970991889216016
+ },
+ {
+  "wc": 8.0,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.8223940489958379,
+  "tv": 0.8721543723256897
+ },
+ {
+  "wc": 8.0,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9920635802233543,
+  "tv": 1.1576620182903559
+ },
+ {
+  "wc": 8.0,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.9164016160832315,
+  "tv": 0.9918545481483519
+ },
+ {
+  "wc": 8.0,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9964508461154071,
+  "tv": 1.1946153032951432
+ },
+ {
+  "wc": 8.0,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 0.028644501504032905,
+  "tv": 0.10527162206754159
+ },
+ {
+  "wc": 8.0,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.00013844200043157886,
+  "tv": 0.01520824973786788
+ },
+ {
+  "wc": 8.0,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.8331473479845767,
+  "tv": 0.8998221912719017
+ },
+ {
+  "wc": 8.0,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9920984938962689,
+  "tv": 1.1919883306770096
+ },
+ {
+  "wc": 8.0,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.8795592808188181,
+  "tv": 0.9426413104800804
+ },
+ {
+  "wc": 8.0,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9920473913290693,
+  "tv": 1.1925332259745853
+ },
+ {
+  "wc": 8.0,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.9577588410317912,
+  "tv": 1.0740627199108572
+ },
+ {
+  "wc": 8.0,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9978763263794557,
+  "tv": 1.2298124938635717
+ },
+ {
+  "wc": 8.0,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.733724618756262,
+  "tv": 0.7766503091148129
+ },
+ {
+  "wc": 8.0,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9932936710994864,
+  "tv": 1.1789479993492413
+ },
+ {
+  "wc": 8.0,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 0.24476472220542814,
+  "tv": 0.4175229081152247
+ },
+ {
+  "wc": 8.0,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.7705398368050529,
+  "tv": 0.864886224618369
+ },
+ {
+  "wc": 11.0,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9914336050263194,
+  "tv": 1.1763508078569433
+ },
+ {
+  "wc": 11.0,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9993555742303177,
+  "tv": 1.2667041264961012
+ },
+ {
+  "wc": 11.0,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.9407968429048962,
+  "tv": 1.0473127804433624
+ },
+ {
+  "wc": 11.0,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9967885273801196,
+  "tv": 1.2144436591387513
+ },
+ {
+  "wc": 11.0,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.8208692543855484,
+  "tv": 0.8748744239265646
+ },
+ {
+  "wc": 11.0,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9924029071185827,
+  "tv": 1.1634236658889687
+ },
+ {
+  "wc": 11.0,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.9027992938022941,
+  "tv": 0.9589857778475553
+ },
+ {
+  "wc": 11.0,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9965223792051245,
+  "tv": 1.170457294238217
+ },
+ {
+  "wc": 11.0,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 0.03728586996159711,
+  "tv": 0.14116431989878517
+ },
+ {
+  "wc": 11.0,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.0007496230842801742,
+  "tv": 0.03230662712553172
+ },
+ {
+  "wc": 11.0,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.826677162319305,
+  "tv": 0.8981058716755965
+ },
+ {
+  "wc": 11.0,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9924316230777661,
+  "tv": 1.2044553464567247
+ },
+ {
+  "wc": 11.0,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.8843355707289663,
+  "tv": 0.9810702260798061
+ },
+ {
+  "wc": 11.0,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.992279162143974,
+  "tv": 1.2255748459590161
+ },
+ {
+  "wc": 11.0,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.9635134310186529,
+  "tv": 1.0917171643584918
+ },
+ {
+  "wc": 11.0,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9979985832044911,
+  "tv": 1.2289888810518446
+ },
+ {
+  "wc": 11.0,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.8627257465457814,
+  "tv": 0.9351023498623512
+ },
+ {
+  "wc": 11.0,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9941662434596706,
+  "tv": 1.213054641282678
+ },
+ {
+  "wc": 11.0,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 0.2252048740712853,
+  "tv": 0.44253698934937924
+ },
+ {
+  "wc": 11.0,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.7644729960586533,
+  "tv": 0.9022725531296081
+ },
+ {
+  "wc": 27.0,
+  "semilla": 20,
+  "metodo": "PADMM",
+  "fidelidad": 0.9924423632662243,
+  "tv": 0.7406693739571892
+ },
+ {
+  "wc": 27.0,
+  "semilla": 20,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9994492637279339,
+  "tv": 0.7844432455878614
+ },
+ {
+  "wc": 27.0,
+  "semilla": 21,
+  "metodo": "PADMM",
+  "fidelidad": 0.9470508470022314,
+  "tv": 0.635362950507814
+ },
+ {
+  "wc": 27.0,
+  "semilla": 21,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9971714774842524,
+  "tv": 0.724349618818662
+ },
+ {
+  "wc": 27.0,
+  "semilla": 22,
+  "metodo": "PADMM",
+  "fidelidad": 0.874668102967973,
+  "tv": 0.566003126752525
+ },
+ {
+  "wc": 27.0,
+  "semilla": 22,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9937474663551669,
+  "tv": 0.7052387304449752
+ },
+ {
+  "wc": 27.0,
+  "semilla": 23,
+  "metodo": "PADMM",
+  "fidelidad": 0.9399042705315205,
+  "tv": 0.661201000161133
+ },
+ {
+  "wc": 27.0,
+  "semilla": 23,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9970827231463217,
+  "tv": 0.7615585198902687
+ },
+ {
+  "wc": 27.0,
+  "semilla": 24,
+  "metodo": "PADMM",
+  "fidelidad": 0.013124821589654846,
+  "tv": 0.15630034389317032
+ },
+ {
+  "wc": 27.0,
+  "semilla": 24,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.0009001632519328978,
+  "tv": 0.11683112096366165
+ },
+ {
+  "wc": 27.0,
+  "semilla": 25,
+  "metodo": "PADMM",
+  "fidelidad": 0.8620588886058358,
+  "tv": 0.568593320442323
+ },
+ {
+  "wc": 27.0,
+  "semilla": 25,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9933887673618452,
+  "tv": 0.7123671778820677
+ },
+ {
+  "wc": 27.0,
+  "semilla": 26,
+  "metodo": "PADMM",
+  "fidelidad": 0.8594430386561203,
+  "tv": 0.63904591369236
+ },
+ {
+  "wc": 27.0,
+  "semilla": 26,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9926142872006034,
+  "tv": 0.7778428577778649
+ },
+ {
+  "wc": 27.0,
+  "semilla": 27,
+  "metodo": "PADMM",
+  "fidelidad": 0.9707287579844773,
+  "tv": 0.6707450491765061
+ },
+ {
+  "wc": 27.0,
+  "semilla": 27,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9982408152906641,
+  "tv": 0.7408793316933375
+ },
+ {
+  "wc": 27.0,
+  "semilla": 28,
+  "metodo": "PADMM",
+  "fidelidad": 0.9002823326506122,
+  "tv": 0.6384337674520577
+ },
+ {
+  "wc": 27.0,
+  "semilla": 28,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.9951485404865716,
+  "tv": 0.7763402878317054
+ },
+ {
+  "wc": 27.0,
+  "semilla": 29,
+  "metodo": "PADMM",
+  "fidelidad": 0.05242406819381231,
+  "tv": 0.2502102299279579
+ },
+ {
+  "wc": 27.0,
+  "semilla": 29,
+  "metodo": "PADMM-Warm",
+  "fidelidad": 0.6982669824494507,
+  "tv": 0.5763182580332417
+ }
+]

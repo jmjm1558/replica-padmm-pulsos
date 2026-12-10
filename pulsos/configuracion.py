@@ -14,11 +14,4 @@ CONFIG = {
                   "eta": 0.04, "internas": 6, "externas": 120},
         "warm": {"iter_grape": 25},
     },
-    "qutrit_x": {
-        "grape": {"iteraciones": 180, "paso": None},     # se ajusta igual que en el qubit
-        "lbfgsb": {"max_iter": 120},
-        "padmm": {"lam1": 0.0001, "lamtv": 0.0001, "rho": 1.0, "wc": 2.5,
-                  "eta": 0.05, "internas": 8, "externas": 220},
-        "warm": {"iter_grape": 40},
-    },
 }

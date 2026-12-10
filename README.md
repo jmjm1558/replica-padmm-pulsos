@@ -1,21 +1,30 @@
 # Replicación de Song, arXiv:2603.13020
 
 Proyecto final de Computación Cuántica (UNAL, 2026-II, prof. Alcides Montoya), proyecto 5.
-Pulsos de control para un qubit con restricciones de amplitud, suavidad y ancho de banda,
-optimizados con ADMM proximal inexacto (PADMM), comparados con GRAPE y L-BFGS-B.
+Pulsos de control para la compuerta X en un qubit con restricciones de amplitud, suavidad y
+ancho de banda, optimizados con ADMM proximal inexacto (PADMM) y comparados con GRAPE y L-BFGS-B.
 
 ## Cómo correrlo
 
 ```bash
 pip install -r requirements.txt
-python replicar.py qubit_x      # unos 2.5 minutos
+jupyter nbconvert --to notebook --execute replicacion.ipynb   # todo, unos 5 minutos
 ```
 
-Imprime la tabla de replicación y guarda las métricas por semilla en `resultados/qubit_x.json`.
+O por partes:
+
+```bash
+python replicar.py     # tabla de replicación  -> resultados/qubit_x_tabla.md
+python aporte.py       # barrido del corte wc  -> resultados/aporte_tabla.md
+python figuras.py      # figuras/*.png (necesita las dos anteriores)
+```
+
+Las semillas son fijas: dos corridas dan exactamente los mismos números.
 
 ## Archivos
 
-- `pulsos/modelo.py`: Hamiltonianos, evolución por tramos, fidelidad y gradiente exacto.
+- `replicacion.ipynb`: notebook completo, con la verificación del gradiente.
+- `pulsos/modelo.py`: Hamiltoniano, evolución por tramos, fidelidad y gradiente exacto.
 - `pulsos/restricciones.py`: caja, corte de Fourier, umbral suave, variación total.
 - `pulsos/optimizadores.py`: GRAPE, L-BFGS-B, PADMM y PADMM-Warm.
 - `pulsos/configuracion.py`: parámetros de la Tabla 2 de la v1 del paper y semillas.
@@ -30,4 +39,4 @@ Imprime la tabla de replicación y guarda las métricas por semilla en `resultad
 - El corte wc se toma como frecuencia angular (rad por unidad de tiempo).
 - Exceso de banda = ||u - P_B(u)||^2. El paper no da la fórmula, por eso solo se compara
   el orden de magnitud.
-- Krotov no está incluido.
+- Krotov, el qutrit y el entrelazador de dos qubits del paper no están incluidos.
