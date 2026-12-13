@@ -47,7 +47,7 @@ replicación exacta de ADMM proximal inexacto y costo en fidelidad del ancho de 
 
 \vspace{-2pt}
 \begin{quote}\small
-\textbf{Resumen.} Replicamos el resultado central de Song (arXiv:2603.13020): pulsos para una compuerta X en un qubit con deriva cuando el pulso debe ser acotado, suave y de banda limitada. Implementamos desde cero el propagador, el gradiente exacto, GRAPE, L-BFGS-B, PADMM y PADMM-Warm. Con las semillas del autor reproducimos su Tabla I al último decimal publicado: las doce cifras de fidelidad media, intervalo y variación total, y el exceso de banda. Para lograrlo identificamos dos convenciones que el paper no escribe: el corte de frecuencia está en ciclos por unidad de tiempo y el exceso de banda se mide sobre los coeficientes de Fourier. Los intervalos anchos vienen de semillas atascadas donde el gradiente se anula. Como aporte, barremos el corte: con un solo armónico PADMM-Warm conserva una fidelidad mediana de 0.982, contra 0.991 con el corte del paper, a cambio de más semillas atascadas.
+\textbf{Resumen.} Replico el resultado central de Song (arXiv:2603.13020): pulsos para una compuerta X en un qubit con deriva cuando el pulso debe ser acotado, suave y de banda limitada. Implementé desde cero el propagador, el gradiente exacto, GRAPE, L-BFGS-B, PADMM y PADMM-Warm. Con las semillas del autor reproduje su Tabla I al último decimal publicado: las doce cifras de fidelidad media, intervalo y variación total, y el exceso de banda. Para lograrlo identifiqué dos convenciones que el paper no escribe: el corte de frecuencia está en ciclos por unidad de tiempo y el exceso de banda se mide sobre los coeficientes de Fourier. Los intervalos anchos vienen de semillas atascadas donde el gradiente se anula. Como aporte, barrí el corte: con un solo armónico PADMM-Warm conserva una fidelidad mediana de 0.982, contra 0.991 con el corte del paper, a cambio de más semillas atascadas.
 \end{quote}
 
 \section{Introducción}
@@ -56,7 +56,7 @@ Una compuerta cuántica real se implementa con pulsos de control: campos de micr
 
 Song \cite{song} propone meter las restricciones dentro de la optimización. El costo combina la infidelidad con una norma $\ell_1$ (poca amplitud) y la variación total (pocos saltos), y el pulso se obliga a estar en una caja de amplitud y en una banda de frecuencia. Como esos términos no son derivables, usa ADMM \cite{boyd}, que separa el problema en partes con solución cerrada.
 
-Este trabajo replica la tarea más simple del paper, la compuerta X en un qubit, y agrega un barrido del corte de frecuencia para medir cuánta fidelidad cuesta cada armónico que se quita.
+Elegí este paper porque el control de pulsos es el problema de base de la línea de PINN para control cuántico de la cooperación UNAL-UniCórdoba, que es la que quiero trabajar en el semillero, y porque replicarlo obliga a programar desde cero la evolución de un qubit y su gradiente. Este trabajo replica la tarea más simple del paper, la compuerta X en un qubit, y agrega un barrido del corte de frecuencia para medir cuánta fidelidad cuesta cada armónico que se quita.
 
 \section{Modelo y métodos}
 
@@ -73,7 +73,9 @@ F = \left|\frac{\Tr\!\left(U_{\mathrm{obj}}^\dagger U_N\right)}{d}\right|^2,\qqu
 
 \subsection{Gradiente exacto}
 
-La derivada de $U_N$ respecto a $u_m[k]$ es $(G_N\cdots G_{k+1})\,\partial G_k\,(G_{k-1}\cdots G_1)$, donde $\partial G_k$ es la derivada de Fréchet de la exponencial de matriz en la dirección $-i\Delta t H_m$ \cite{almohy}. Guardando los productos hacia adelante y hacia atrás, todo el gradiente cuesta del orden de $N$ exponenciales. Lo verificamos contra diferencias finitas centradas en 20 componentes al azar: el error relativo máximo es $2\times10^{-9}$ (notebook, sección 2).
+La derivada de $U_N$ respecto a $u_m[k]$ es $(G_N\cdots G_{k+1})\,\partial G_k\,(G_{k-1}\cdots G_1)$, donde $\partial G_k$ es la derivada de Fréchet de la exponencial de matriz en la dirección $-i\Delta t H_m$ \cite{almohy}. Guardando los productos hacia adelante y hacia atrás, todo el gradiente cuesta del orden de $N$ exponenciales. Lo verifiqué contra diferencias finitas centradas en 20 componentes al azar: el error relativo máximo es $2\times10^{-9}$ (notebook, sección 2).
+
+\textbf{Simulador.} El curso propone Qiskit Aer, PennyLane o Stim, que simulan circuitos de compuertas. Este problema está un nivel más abajo: lo que se optimiza es la forma del pulso que produce la compuerta. Por eso el simulador es la propia ecuación de Schrödinger del qubit, resuelta con NumPy y SciPy \cite{numpy,scipy}, como en el paper. Para descartar un error en el propagador, la fidelidad de un pulso final se recalculó integrando la ecuación de Schrödinger con un Runge-Kutta adaptativo, sin exponenciales de matriz: las dos fidelidades difieren en $2\times10^{-16}$.
 
 \subsection{Problema con restricciones}
 
@@ -94,7 +96,7 @@ Al final el pulso se proyecta a $\mathcal{A}\cap\mathcal{B}$ con proyecciones al
 
 GRAPE (descenso de gradiente con la caja de amplitud, 120 iteraciones) y L-BFGS-B de SciPy \cite{byrd,scipy} (máximo 80 iteraciones, solo la caja) sirven de referencia sin restricciones de forma. Los cuatro métodos arrancan del mismo pulso aleatorio para cada semilla. Los parámetros y las semillas $\{3, 7, 11, 19, 23, 29, 31, 37, 41, 43\}$ vienen de la v1 del paper (Tablas 1 y 2 y sección 3): $u_{\max}=4$, escala inicial $0.02$, $\lambda_1=5\times10^{-4}$, $\lambda_{TV}=8\times10^{-4}$, $\rho=1$, $\omega_c=1.8$, 120 iteraciones externas. Métricas: $F$, variación total $\mathrm{TV}=\sum_{m,k}|u_m[k+1]-u_m[k]|$ y exceso de banda.
 
-\textbf{Lo que el paper no escribe.} El código no es público. Fijamos cuatro detalles y los dejamos en el código como supuestos; la coincidencia exacta de la Tabla~\ref{tab:rep} indica que los cuatro son los del autor:
+\textbf{Lo que el paper no escribe.} El código no es público. Fijé cuatro detalles y los dejo en el código como supuestos; la coincidencia exacta de la Tabla~\ref{tab:rep} indica que los cuatro son los del autor:
 \begin{itemize}
 \item Pulso inicial: ruido gaussiano de desviación 0.02 por tramo, con el generador por defecto de NumPy iniciado con la semilla.
 \item Paso de GRAPE 0.2, elegido en semillas aparte (100 a 109), como hace el autor con sus hiperparámetros.
@@ -135,9 +137,9 @@ PADMM-Warm & 0.8741 [0.6794, 1.0000] & 0.8741 [0.6794, 1.0000] & 1.043 & 1.043 &
 
 \textbf{Lo que se replica.} Todo lo que publica la Tabla I para esta tarea. Las cuatro fidelidades medias, sus intervalos y las cuatro variaciones totales coinciden en todos los decimales publicados, y el exceso de banda coincide en las tres cifras de GRAPE y L-BFGS-B. En PADMM y PADMM-Warm el exceso es del orden de $10^{-30}$ en los dos trabajos: es el error de redondeo de la FFT, y su valor exacto depende de detalles de la aritmética. Que diez semillas den las mismas medias al cuarto decimal en los cuatro métodos indica que la implementación hace, paso a paso, las mismas cuentas que la del autor.
 
-\textbf{Cómo se llegó.} La primera versión usaba las semillas 20 a 29, porque creímos que el paper solo nombraba la 29, y leía $\omega_c$ en radianes por unidad de tiempo. Con eso las medias caían dentro de los intervalos del paper pero no coincidían (PADMM daba 0.479 y PADMM-Warm 0.814). Al usar las semillas que da la v1, GRAPE y L-BFGS-B coincidieron de inmediato. En el barrido del corte, el valor $\omega_c=11$ en radianes reproducía las cifras de PADMM del paper, y $1.8\times2\pi = 11.3$: el autor da su corte en ciclos. El exceso de banda salía 20.6 veces más pequeño que el del paper en los dos métodos sin restricción; medirlo sobre los coeficientes de Fourier en vez de sobre el pulso en el tiempo da exactamente sus valores. Dejamos este recorrido escrito porque esas dos convenciones no aparecen en ninguna de las dos versiones del paper.
+\textbf{Cómo se llegó.} La primera versión usaba las semillas 20 a 29, porque creí que el paper solo nombraba la 29, y leía $\omega_c$ en radianes por unidad de tiempo. Con eso las medias caían dentro de los intervalos del paper pero no coincidían (PADMM daba 0.479 y PADMM-Warm 0.814). Al usar las semillas que da la v1, GRAPE y L-BFGS-B coincidieron de inmediato. En el barrido del corte, el valor $\omega_c=11$ en radianes reproducía las cifras de PADMM del paper, y $1.8\times2\pi = 11.3$: el autor da su corte en ciclos. El exceso de banda salía 20.6 veces más pequeño que el del paper en los dos métodos sin restricción; medirlo sobre los coeficientes de Fourier en vez de sobre el pulso en el tiempo da exactamente sus valores. Dejo este recorrido escrito porque esas dos convenciones no aparecen en ninguna de las dos versiones del paper.
 
-\textbf{Por qué los intervalos son tan anchos.} La Figura~\ref{fig:rep} muestra que no es ruido repartido: en GRAPE y PADMM-Warm la mayoría de semillas llega a $F>0.9$ y una o dos quedan muy abajo (la 41 en los tres métodos de paso fijo, la 29 en GRAPE y PADMM); PADMM tiene más semillas bajas. La causa es el arranque. El pulso inicial es muy pequeño, así que $U_N\approx I$ y $\Tr(\sigma_x^\dagger I)=0$. Como $\partial F/\partial u \propto \Tr(\sigma_x^\dagger U_N)$, el gradiente también es casi cero y los métodos de gradiente con paso fijo no salen. L-BFGS-B sí sale en todas: su primer paso se normaliza por el tamaño del gradiente, así que un gradiente diminuto no lo frena. Las medianas cuentan mejor la tendencia: GRAPE 0.935, PADMM 0.793, PADMM-Warm 0.991 y L-BFGS-B 1.000. La TV de L-BFGS-B tiene el mismo problema al revés: dos semillas (19 y 43) terminan con TV cercana a 7.5 y suben la media a 2.96, cuando la mediana es 1.87.
+\textbf{Por qué los intervalos son tan anchos.} La Figura~\ref{fig:rep} muestra que no es ruido repartido: en GRAPE y PADMM-Warm la mayoría de semillas llega a $F>0.9$ y una o dos quedan muy abajo (la 41 en los tres métodos de paso fijo, la 29 en GRAPE y PADMM); PADMM tiene más semillas bajas. La causa es el arranque. El pulso inicial es muy pequeño, así que $U_N\approx I$ y $\Tr(\sigma_x^\dagger I)=0$. Como $\partial F/\partial u \propto \Tr(\sigma_x^\dagger U_N)$, el gradiente también es casi cero y los métodos de gradiente con paso fijo no salen. L-BFGS-B sí sale en todas, y la razón se ve en sus iteraciones. Su primer paso es tan pequeño como el gradiente, igual que en GRAPE. Pero en el segundo estima la curvatura con el cambio del gradiente entre los dos puntos, y como la región es plana esa curvatura sale casi nula: el paso cuasi-Newton, que divide el gradiente por la curvatura, resulta enorme. En la semilla 41 ese segundo paso mide 4.1 y lleva el pulso de $F=0.0000$ a $F=1.0000$ de un salto. Las medianas cuentan mejor la tendencia: GRAPE 0.935, PADMM 0.793, PADMM-Warm 0.991 y L-BFGS-B 1.000. La TV de L-BFGS-B tiene el mismo problema al revés: dos semillas (19 y 43) terminan con TV cercana a 7.5 y suben la media a 2.96, cuando la mediana es 1.87.
 
 \begin{figure}[t]
 \centering
@@ -150,7 +152,7 @@ PADMM-Warm & 0.8741 [0.6794, 1.0000] & 0.8741 [0.6794, 1.0000] & 1.043 & 1.043 &
 
 \section{Aporte: cuánta fidelidad cuesta cada armónico}
 
-El paper fija $\omega_c=1.8$, que deja 8 armónicos. Repetimos PADMM y PADMM-Warm con las 10 semillas para ocho cortes, desde 0.1 (solo la componente constante) hasta 4.2 (todas las frecuencias hasta Nyquist, $1/(2\Delta t)=4.17$).
+El paper fija $\omega_c=1.8$, que deja 8 armónicos. Repetí PADMM y PADMM-Warm con las 10 semillas para ocho cortes, desde 0.1 (solo la componente constante) hasta 4.2 (todas las frecuencias hasta Nyquist, $1/(2\Delta t)=4.17$).
 
 \begin{table}[h]
 \centering\small
@@ -193,9 +195,11 @@ $\omega_c$ & Armónicos & $F$ & TV & $F>0.9$ & $F$ & TV & $F>0.9$\\
 
 \textbf{La media no es el estadístico adecuado.} El paper reporta medias con intervalos de $\pm0.25$. Los datos muestran que la distribución es bimodal: casi todas las semillas convergen y unas pocas quedan cerca de cero por la simetría del arranque. La media mezcla dos fenómenos distintos. Reportar la mediana y la fracción de semillas que converge (con $F>0.9$: 6 de 10 para GRAPE, 5 para PADMM, 8 para PADMM-Warm y 10 para L-BFGS-B) describe mejor el método.
 
-\textbf{Un arreglo barato para el atasco.} Si el atasco viene de que $\Tr(\sigma_x^\dagger U_N)=0$ en $U_N=I$, basta con un pulso inicial que ya gire algo hacia $x$, por ejemplo una constante pequeña en $u_x$ más el ruido. No lo probamos; es la siguiente prueba natural.
+\textbf{Un arreglo barato para el atasco.} Si el atasco viene de que $\Tr(\sigma_x^\dagger U_N)=0$ en $U_N=I$, basta con un pulso inicial que ya gire algo hacia $x$, por ejemplo una constante pequeña en $u_x$ más el ruido. No lo probé; es la siguiente prueba natural.
 
-\textbf{Limitaciones.} Solo la tarea de un qubit; sin Krotov, sin el qutrit con fuga y sin la tarea de dos qubits. Sin el análisis de robustez del paper (desintonía, error de amplitud y deriva). Diez semillas dan intervalos anchos; con las semillas atascadas identificadas, cien semillas darían una comparación de medias más firme.
+\textbf{Limitaciones del simulador.} El qubit es un sistema cerrado: no hay decoherencia ($T_1$, $T_2$), ni niveles superiores donde se pueda fugar la población, ni la respuesta real del generador, que deforma el pulso antes de que llegue al qubit. Un pulso con $F=0.999$ aquí daría menos en un equipo. El corte de banda tampoco es un filtro físico: es una máscara sobre la FFT, que trata el pulso como periódico.
+
+\textbf{Limitaciones del método y del trabajo.} Solo la tarea de un qubit; sin Krotov, sin el qutrit con fuga y sin la tarea de dos qubits. Sin el análisis de robustez del paper (desintonía, error de amplitud y deriva). Diez semillas dan intervalos anchos; con las semillas atascadas identificadas, cien semillas darían una comparación de medias más firme.
 
 \section{Conclusiones}
 
@@ -208,10 +212,14 @@ $\omega_c$ & Armónicos & $F$ & TV & $F>0.9$ & $F$ & TV & $F>0.9$\\
 \item Variación total y corte de banda son dos nociones de suavidad que compiten entre sí.
 \end{itemize}
 
+\textbf{Qué aprendí.} Que una réplica que ``cae dentro de los intervalos'' puede estar escondiendo diferencias de fondo: la mía caía dentro con las semillas y las unidades equivocadas, y solo al buscar la coincidencia exacta aparecieron las dos convenciones que el paper no escribe. También que un resultado raro (el techo de 0.89) hay que explicarlo con la física antes de aceptarlo, y que esa explicación puede mostrar que no era un límite.
+
+\textbf{Qué cambiaría.} Leería las dos versiones del paper línea por línea antes de suponer cualquier parámetro: las semillas estaban en la v1. Probaría primero el pulso inicial con un giro pequeño hacia $x$ para quitar las semillas atascadas, y con el tiempo que eso libera agregaría el qutrit, donde la fuga al segundo nivel hace más interesante el costo del ancho de banda.
+
 \section*{Reproducibilidad y declaración de uso de IA}
 
 \small
-El repositorio corre todo desde cero con \texttt{jupyter nbconvert --execute replicacion.ipynb} (unos 2 minutos con 16 núcleos). Las semillas son fijas y una copia limpia del repositorio produce las mismas tablas, dígito a dígito. Versiones: Python 3, NumPy 2.5.3, SciPy 1.18.1, Matplotlib 3.11.2.
+El repositorio corre todo desde cero con \texttt{jupyter nbconvert -{}-to notebook -{}-execute replicacion.ipynb} (unos 2 minutos con 16 núcleos). Las semillas son fijas y una copia limpia del repositorio produce las mismas tablas, dígito a dígito. Versiones: Python 3.12, NumPy 2.5.3, SciPy 1.18.1 y Matplotlib 3.11.2 \cite{mpl}; \texttt{pip install -r requirements.txt} instala todo lo necesario.
 
 Siguiendo la política del curso, declaro el uso de un asistente de IA (Claude, de Anthropic). El asistente escribió el código bajo mi dirección y apoyó la redacción de este informe. Yo definí el alcance, revisé el modelo físico, el gradiente y los supuestos, y verifiqué cada número contra las salidas del código y cada referencia contra su fuente.
 
@@ -223,6 +231,8 @@ Siguiendo la política del curso, declaro el uso de un asistente de IA (Claude, 
 \bibitem{byrd} R. H. Byrd, P. Lu, J. Nocedal y C. Zhu, \emph{A limited memory algorithm for bound constrained optimization}, SIAM J. Sci. Comput. \textbf{16}(5), 1190--1208 (1995).
 \bibitem{almohy} A. H. Al-Mohy y N. J. Higham, \emph{Computing the Fréchet derivative of the matrix exponential, with an application to condition number estimation}, SIAM J. Matrix Anal. Appl. \textbf{30}(4), 1639--1657 (2009).
 \bibitem{scipy} P. Virtanen \emph{et al.}, \emph{SciPy 1.0: fundamental algorithms for scientific computing in Python}, Nat. Methods \textbf{17}, 261--272 (2020).
+\bibitem{numpy} C. R. Harris \emph{et al.}, \emph{Array programming with NumPy}, Nature \textbf{585}, 357--362 (2020).
+\bibitem{mpl} J. D. Hunter, \emph{Matplotlib: a 2D graphics environment}, Comput. Sci. Eng. \textbf{9}(3), 90--95 (2007).
 \end{thebibliography}
 
 \end{document}

@@ -56,6 +56,7 @@ F=\left|\tfrac{\Tr(\sigma_x^\dagger U_N)}{2}\right|^2
 \item Deriva $0.2\,\sigma_z$ siempre encendida; dos controles $u_x$, $u_y$.
 \item 40 tramos de $\Delta t=0.12$, $T=4.8$. Objetivo: compuerta X.
 \item Gradiente exacto con la derivada de Fréchet de $e^{A}$, verificado contra diferencias finitas: error $2\times10^{-9}$.
+\item Simulador: la ecuación de Schrödinger con NumPy/SciPy (Qiskit Aer trabaja con compuertas, no con pulsos). Comprobado con Runge-Kutta: diferencia $2\times10^{-16}$.
 \end{itemize}
 \end{frame}
 
@@ -115,7 +116,7 @@ $\Rightarrow$ se mide sobre los \alert{coeficientes de Fourier}, no sobre el pul
 \item No es ruido: la distribución es \alert{bimodal}.
 \item Pulso inicial casi nulo $\Rightarrow U_N\approx I$.
 \item $\Tr(\sigma_x^\dagger I)=0$ y el gradiente es proporcional a esa traza: \alert{gradiente $\approx 0$}.
-\item Semillas 41 y 29 se atascan. L-BFGS-B normaliza su primer paso y sale.
+\item Semillas 41 y 29 se atascan. L-BFGS-B ve curvatura casi nula y da un salto de 4.1 hasta $F=1$.
 \item Medianas: GRAPE 0.935, PADMM 0.793, Warm 0.991, L-BFGS-B 1.000.
 \end{itemize}
 \end{columns}
