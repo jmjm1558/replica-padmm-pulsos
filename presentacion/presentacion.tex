@@ -1,0 +1,184 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-noshorthands]{babel}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage[scale=0.95]{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usefonttheme{professionalfonts}
+\definecolor{acento}{HTML}{1D4E89}
+\definecolor{naranja}{HTML}{F2A600}
+\setbeamercolor{frametitle}{bg=acento,fg=white}
+\setbeamercolor{progress bar}{fg=naranja,bg=acento!30}
+\setbeamercolor{title separator}{fg=naranja}
+\setbeamercolor{alerted text}{fg=naranja!80!black}
+\newcommand{\Tr}{\operatorname{Tr}}
+\decimalpoint
+
+\title{Pulsos de control con restricciones para un qubit}
+\subtitle{Replicación de Song (arXiv:2603.13020) y\\costo en fidelidad del ancho de banda}
+\author{Juan Miguel Jiménez Mayorga}
+\institute{Computación Cuántica, Universidad Nacional de Colombia, 2026-II\\Prof.\ Alcides Montoya Cañola. Proyecto 5}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{El problema: el pulso que da la mejor fidelidad no se puede generar}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Una compuerta real es un \alert{pulso} de microondas que hace girar al qubit.
+\item GRAPE maximiza la fidelidad y entrega pulsos con \alert{saltos} y alta frecuencia.
+\item Los generadores tienen ancho de banda finito: filtrar después baja la fidelidad sin control.
+\item Song mete las restricciones \alert{dentro} de la optimización.
+\end{itemize}
+\column{0.5\textwidth}
+\includegraphics[width=0.85\linewidth,trim=0 0 525 0,clip]{../figuras/pulsos_semilla20.png}\\
+{\footnotesize Naranja: sin restricciones. Amarillo: con restricciones. Misma compuerta.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{El modelo}
+\[
+H(t)=\tfrac{0.2}{2}\sigma_z + u_x(t)\tfrac{\sigma_x}{2} + u_y(t)\tfrac{\sigma_y}{2}
+\qquad
+U_N = \prod_{k} e^{-i\Delta t H_k}
+\qquad
+F=\left|\tfrac{\Tr(\sigma_x^\dagger U_N)}{2}\right|^2
+\]
+\vspace{4pt}
+\begin{itemize}
+\item Deriva $0.2\,\sigma_z$ siempre encendida; dos controles $u_x$, $u_y$.
+\item 40 tramos de $\Delta t=0.12$, $T=4.8$. Objetivo: compuerta X.
+\item Gradiente exacto con la derivada de Fréchet de $e^{A}$, verificado contra diferencias finitas: error $2\times10^{-9}$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{PADMM: optimizar con restricciones que no se pueden derivar}
+\small
+\[
+\min_u\; 1-F(u) + \lambda_1\|u\|_1 + \lambda_{TV}\|Du\|_1 \quad\text{con}\quad |u|\le u_{\max},\;\; u \text{ sin frecuencias} > \omega_c
+\]
+\begin{enumerate}
+\item Tres copias del pulso: $z_1=u$ (poca amplitud), $z_2=Du$ (pocos saltos), $z_3=u$ (banda).
+\item Paso de $u$: \alert{6 pasos de gradiente}, sin resolver del todo (``inexacto'').
+\item Paso de $z$: umbral suave para $z_1,z_2$; FFT y borrar arriba de $\omega_c$ para $z_3$.
+\item Variables duales: acumulan cuánto se separa $u$ de cada copia.
+\end{enumerate}
+\textbf{PADMM-Warm:} 25 iteraciones de GRAPE y después PADMM.
+\end{frame}
+
+\begin{frame}{Replicación de la Tabla I (compuerta X, 10 semillas)}
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Fidelidad media} & \multicolumn{2}{c}{Variación total}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Método & Paper & Obtenida [IC 95\%] & Paper & Obtenida\\
+\midrule
+GRAPE & 0.749 & 0.795 [0.54, 1.00] & 1.78 & 1.86\\
+L-BFGS-B & 1.000 & 1.000 & 2.96 & 2.55\\
+PADMM & 0.631 & 0.479 [0.21, 0.75] & 0.75 & 0.44\\
+PADMM-Warm & 0.874 & 0.814 [0.55, 1.00] & 1.04 & 0.85\\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{itemize}
+\item Las cuatro fidelidades del paper caen \alert{dentro de nuestros intervalos}.
+\item El orden se mantiene: en fidelidad L-BFGS-B $>$ Warm $>$ GRAPE $>$ PADMM; en suavidad al revés.
+\item Exceso de banda: $\sim\!10^{-30}$ en los PADMM, orden 1 a 10 en los demás.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Por qué los intervalos son tan anchos}
+\begin{columns}[c]
+\column{0.58\textwidth}
+\includegraphics[width=\linewidth,trim=0 0 328 0,clip]{../figuras/replicacion.png}
+\column{0.42\textwidth}
+\small
+\begin{itemize}
+\item No es ruido: la distribución es \alert{bimodal}.
+\item Pulso inicial casi nulo $\Rightarrow U_N\approx I$.
+\item $\Tr(\sigma_x^\dagger I)=0$ y el gradiente es proporcional a esa traza: \alert{gradiente $\approx 0$}.
+\item Semillas 24 y 29 se atascan. L-BFGS-B normaliza su primer paso y sale.
+\item Medianas: GRAPE 0.95, PADMM 0.49, Warm 0.99, L-BFGS-B 1.00.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Cómo son los pulsos (semilla 20)}
+\centering
+\includegraphics[width=0.88\linewidth]{../figuras/pulsos_semilla20.png}
+\begin{itemize}
+\item Los dos hacen $u_x\approx-0.63$ por 4.8: un giro de $\pi$, la compuerta X.
+\item L-BFGS-B ($F=1.000$) corrige con saltos; PADMM-Warm ($F=0.998$) con una oscilación lenta en $u_y$.
+\item El espectro de PADMM-Warm cae 12 órdenes justo después del corte.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Aporte: ¿cuánta fidelidad cuesta cada armónico?}
+\centering
+\includegraphics[width=0.72\linewidth]{../figuras/aporte_wc.png}
+\begin{itemize}
+\item Barrido de $\omega_c$ de 0.5 (pulso constante) a 27 (sin corte), 10 semillas por punto.
+\item PADMM-Warm: 0 armónicos $\to F=0.892$; \alert{1 armónico $\to 0.986$}; los 19 siguientes suman 0.008.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{El pulso constante: un óptimo local, no un límite físico}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Con $u_x$ constante el qubit gira sobre un eje que la deriva inclina $\theta=\arcsin(0.2/\Omega)$.
+\item Giro de $\pi$: $\theta=17.8^\circ$, $F=\cos^2\theta=0.907$.
+\item Girar más rápido reduce la inclinación.
+\item El optimizador arranca cerca de cero y se queda en la rama de $\pi$.
+\end{itemize}
+\column{0.5\textwidth}
+\centering\small
+\begin{tabular}{cccc}
+\toprule
+Giro & $u_x$ & $\theta$ & $F$\\
+\midrule
+$\pi$ & 0.62 & $17.8^\circ$ & 0.907\\
+$3\pi$ & 1.95 & $5.8^\circ$ & 0.990\\
+$5\pi$ & 3.27 & $3.5^\circ$ & \alert{0.996}\\
+\bottomrule
+\end{tabular}\\[4pt]
+{\footnotesize Fórmula y simulación coinciden en 4 decimales.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Variación total y banda no son la misma suavidad}
+\begin{itemize}
+\item Sin corte ($\omega_c=27$) la TV de PADMM-Warm baja a \alert{0.73}; con corte queda entre 1.0 y 1.2.
+\item La TV prefiere \alert{escalones} planos con pocos saltos.
+\item El corte de banda \alert{prohíbe} escalones: tienen todas las frecuencias.
+\item Con las dos a la vez, el optimizador cambia escalones por oscilaciones suaves, que tienen más TV.
+\item Para hardware hay que elegir cuál refleja la limitación real del equipo.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusiones}
+\begin{enumerate}
+\item La compensación fidelidad contra suavidad de Song \alert{se replica}: rangos y orden coinciden; los decimales no se pueden sin las semillas del autor.
+\item Los intervalos anchos vienen de semillas atascadas por simetría: mejor reportar \alert{mediana y fracción que converge}.
+\item Un solo armónico basta: $F=0.986$.
+\item El 0.89 del pulso constante es un \alert{óptimo local}; un giro de $5\pi$ da 0.996.
+\item TV y corte de banda compiten entre sí.
+\end{enumerate}
+\vspace{4pt}
+{\small Limitaciones: solo el qubit; sin Krotov, qutrit, dos qubits ni robustez. Código reproducible con semillas fijas. Uso de IA declarado en el informe.}
+\end{frame}
+
+\begin{frame}[standout]
+Gracias\\[6pt]
+{\normalsize ¿Preguntas?}
+\end{frame}
+
+\end{document}

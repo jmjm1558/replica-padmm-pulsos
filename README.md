@@ -8,7 +8,7 @@ ancho de banda, optimizados con ADMM proximal inexacto (PADMM) y comparados con 
 
 ```bash
 pip install -r requirements.txt
-jupyter nbconvert --to notebook --execute replicacion.ipynb   # todo, unos 5 minutos
+jupyter nbconvert --to notebook --execute replicacion.ipynb   # todo, unos 2 minutos con 16 núcleos
 ```
 
 O por partes:
@@ -17,6 +17,7 @@ O por partes:
 python replicar.py     # tabla de replicación  -> resultados/qubit_x_tabla.md
 python aporte.py       # barrido del corte wc  -> resultados/aporte_tabla.md
 python figuras.py      # figuras/*.png (necesita las dos anteriores)
+python pulso_constante.py   # por qué el pulso constante se queda en F ~ 0.89
 ```
 
 Las semillas son fijas: dos corridas dan exactamente los mismos números.
@@ -28,6 +29,8 @@ Las semillas son fijas: dos corridas dan exactamente los mismos números.
 - `pulsos/restricciones.py`: caja, corte de Fourier, umbral suave, variación total.
 - `pulsos/optimizadores.py`: GRAPE, L-BFGS-B, PADMM y PADMM-Warm.
 - `pulsos/configuracion.py`: parámetros de la Tabla 2 de la v1 del paper y semillas.
+- `informe/informe.pdf`: informe tipo paper (fuente en `informe.tex`, se compila con `pdflatex` desde esa carpeta).
+- `presentacion/presentacion.pdf`: diapositivas de la presentación (Beamer, misma forma de compilar).
 
 ## Lo que el paper no dice y aquí se supuso
 
