@@ -12,8 +12,13 @@ def proyectar_caja(u, u_max):
 
 
 def frecuencias(N, dt):
-    """Frecuencias angulares (rad por unidad de tiempo) de la transformada real."""
-    return 2 * np.pi * np.fft.rfftfreq(N, dt)
+    """Frecuencias de la transformada real, en ciclos por unidad de tiempo.
+
+    Así lee el autor su corte wc: con wc = 1.8 en estas unidades se reproducen
+    sus fidelidades de PADMM al cuarto decimal; leído como rad por unidad de
+    tiempo no. Los armónicos son múltiplos de 1/T = 0.208.
+    """
+    return np.fft.rfftfreq(N, dt)
 
 
 def proyectar_banda(u, wc, dt):
@@ -57,8 +62,11 @@ def variacion_total(u):
 
 
 def exceso_banda(u, wc, dt):
-    """Energía del pulso por encima del corte: ||u - P_B(u)||^2.
+    """Suma de |coeficiente de Fourier|^2 por encima del corte, en todos los canales.
 
-    El paper no da la fórmula; esta es la elección declarada en el informe.
+    El paper no da la fórmula. Esta reproduce su Tabla I (1.24 para GRAPE y
+    49.5 para L-BFGS-B); la energía en el tiempo, ||u - P_B(u)||^2, da unas
+    20 veces menos.
     """
-    return float(np.sum((u - proyectar_banda(u, wc, dt)) ** 2))
+    espectro = np.fft.rfft(u, axis=1)
+    return float(np.sum(np.abs(espectro[:, frecuencias(u.shape[1], dt) > wc]) ** 2))

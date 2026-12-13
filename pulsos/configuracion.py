@@ -3,7 +3,7 @@
 Lo marcado como SUPUESTO no está en el paper y se declara en el informe.
 """
 
-SEMILLAS = list(range(20, 30))        # SUPUESTO: el paper solo nombra la semilla 29
+SEMILLAS = [3, 7, 11, 19, 23, 29, 31, 37, 41, 43]   # las del autor (v1, sección 3); el generador es SUPUESTO
 SEMILLAS_AJUSTE = list(range(100, 110))   # separadas de las principales, como dice el paper
 
 CONFIG = {

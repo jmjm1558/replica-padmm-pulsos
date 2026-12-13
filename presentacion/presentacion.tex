@@ -19,7 +19,7 @@
 \decimalpoint
 
 \title{Pulsos de control con restricciones para un qubit}
-\subtitle{Replicación de Song (arXiv:2603.13020) y\\costo en fidelidad del ancho de banda}
+\subtitle{Replicación exacta de Song (arXiv:2603.13020) y\\costo en fidelidad del ancho de banda}
 \author{Juan Miguel Jiménez Mayorga}
 \institute{Computación Cuántica, Universidad Nacional de Colombia, 2026-II\\Prof.\ Alcides Montoya Cañola. Proyecto 5}
 \date{}
@@ -38,7 +38,7 @@
 \item Song mete las restricciones \alert{dentro} de la optimización.
 \end{itemize}
 \column{0.5\textwidth}
-\includegraphics[width=0.85\linewidth,trim=0 0 525 0,clip]{../figuras/pulsos_semilla20.png}\\
+\includegraphics[width=0.85\linewidth,trim=0 0 525 0,clip]{../figuras/pulsos_semilla7.png}\\
 {\footnotesize Naranja: sin restricciones. Amarillo: con restricciones. Misma compuerta.}
 \end{columns}
 \end{frame}
@@ -73,25 +73,35 @@ F=\left|\tfrac{\Tr(\sigma_x^\dagger U_N)}{2}\right|^2
 \textbf{PADMM-Warm:} 25 iteraciones de GRAPE y después PADMM.
 \end{frame}
 
-\begin{frame}{Replicación de la Tabla I (compuerta X, 10 semillas)}
+\begin{frame}{Replicación de la Tabla I (compuerta X, semillas del autor)}
 \centering\small
 \begin{tabular}{lcccc}
 \toprule
-& \multicolumn{2}{c}{Fidelidad media} & \multicolumn{2}{c}{Variación total}\\
+& \multicolumn{2}{c}{Fidelidad media [IC 95\%]} & \multicolumn{2}{c}{Variación total}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Método & Paper & Obtenida [IC 95\%] & Paper & Obtenida\\
+Método & Paper & Obtenida & Paper & Obtenida\\
 \midrule
-GRAPE & 0.749 & 0.795 [0.54, 1.00] & 1.78 & 1.86\\
-L-BFGS-B & 1.000 & 1.000 & 2.96 & 2.55\\
-PADMM & 0.631 & 0.479 [0.21, 0.75] & 0.75 & 0.44\\
-PADMM-Warm & 0.874 & 0.814 [0.55, 1.00] & 1.04 & 0.85\\
+GRAPE & 0.7491 [0.5012, 0.9971] & 0.7491 [0.5012, 0.9971] & 1.781 & 1.781\\
+L-BFGS-B & 1.0000 & 1.0000 & 2.958 & 2.958\\
+PADMM & 0.6306 [0.3581, 0.9032] & 0.6306 [0.3581, 0.9032] & 0.748 & 0.748\\
+PADMM-Warm & 0.8741 [0.6794, 1.0000] & 0.8741 [0.6794, 1.0000] & 1.043 & 1.043\\
 \bottomrule
 \end{tabular}
 \vspace{8pt}
 \begin{itemize}
-\item Las cuatro fidelidades del paper caen \alert{dentro de nuestros intervalos}.
-\item El orden se mantiene: en fidelidad L-BFGS-B $>$ Warm $>$ GRAPE $>$ PADMM; en suavidad al revés.
-\item Exceso de banda: $\sim\!10^{-30}$ en los PADMM, orden 1 a 10 en los demás.
+\item \alert{Coincide en todos los decimales publicados}, también el exceso de banda (1.24 y 49.5).
+\item Diez semillas iguales al cuarto decimal: la implementación hace las mismas cuentas que la del autor.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dos convenciones que el paper no escribe}
+\begin{itemize}
+\item Primera versión: semillas 20 a 29 y $\omega_c$ en radianes. PADMM daba \alert{0.479}, no 0.631.
+\item La v1 sí da las semillas: $\{3, 7, 11, 19, 23, 29, 31, 37, 41, 43\}$. GRAPE y L-BFGS-B coincidieron de inmediato.
+\item Barrido del corte: $\omega_c=11$ rad reproducía PADMM, y $1.8\times2\pi=11.3$.\\
+$\Rightarrow$ el corte está en \alert{ciclos por unidad de tiempo}: 8 armónicos, no 1.
+\item Exceso de banda 20.6 veces menor en los dos métodos sin restricción.\\
+$\Rightarrow$ se mide sobre los \alert{coeficientes de Fourier}, no sobre el pulso en el tiempo.
 \end{itemize}
 \end{frame}
 
@@ -105,18 +115,18 @@ PADMM-Warm & 0.874 & 0.814 [0.55, 1.00] & 1.04 & 0.85\\
 \item No es ruido: la distribución es \alert{bimodal}.
 \item Pulso inicial casi nulo $\Rightarrow U_N\approx I$.
 \item $\Tr(\sigma_x^\dagger I)=0$ y el gradiente es proporcional a esa traza: \alert{gradiente $\approx 0$}.
-\item Semillas 24 y 29 se atascan. L-BFGS-B normaliza su primer paso y sale.
-\item Medianas: GRAPE 0.95, PADMM 0.49, Warm 0.99, L-BFGS-B 1.00.
+\item Semillas 41 y 29 se atascan. L-BFGS-B normaliza su primer paso y sale.
+\item Medianas: GRAPE 0.935, PADMM 0.793, Warm 0.991, L-BFGS-B 1.000.
 \end{itemize}
 \end{columns}
 \end{frame}
 
-\begin{frame}{Cómo son los pulsos (semilla 20)}
+\begin{frame}{Cómo son los pulsos (semilla 7)}
 \centering
-\includegraphics[width=0.88\linewidth]{../figuras/pulsos_semilla20.png}
+\includegraphics[width=0.88\linewidth]{../figuras/pulsos_semilla7.png}
 \begin{itemize}
-\item Los dos hacen $u_x\approx-0.63$ por 4.8: un giro de $\pi$, la compuerta X.
-\item L-BFGS-B ($F=1.000$) corrige con saltos; PADMM-Warm ($F=0.998$) con una oscilación lenta en $u_y$.
+\item Los dos hacen $u_x\approx-0.63$ por 4.8: un giro de $\pi$, la compuerta X; y una rampa en $u_y$ que corrige la deriva.
+\item L-BFGS-B ($F=1.0000$) tiene saltos pequeños; PADMM-Warm ($F=0.9995$) no.
 \item El espectro de PADMM-Warm cae 12 órdenes justo después del corte.
 \end{itemize}
 \end{frame}
@@ -125,8 +135,8 @@ PADMM-Warm & 0.874 & 0.814 [0.55, 1.00] & 1.04 & 0.85\\
 \centering
 \includegraphics[width=0.72\linewidth]{../figuras/aporte_wc.png}
 \begin{itemize}
-\item Barrido de $\omega_c$ de 0.5 (pulso constante) a 27 (sin corte), 10 semillas por punto.
-\item PADMM-Warm: 0 armónicos $\to F=0.892$; \alert{1 armónico $\to 0.986$}; los 19 siguientes suman 0.008.
+\item PADMM-Warm: 0 armónicos $\to F=0.885$; \alert{1 armónico $\to 0.982$}; corte del paper (8) $\to 0.991$.
+\item Cortar 6 veces más la banda cuesta 0.009 en la mediana, pero una semilla más se atasca.
 \end{itemize}
 \end{frame}
 
@@ -156,7 +166,7 @@ $5\pi$ & 3.27 & $3.5^\circ$ & \alert{0.996}\\
 
 \begin{frame}{Variación total y banda no son la misma suavidad}
 \begin{itemize}
-\item Sin corte ($\omega_c=27$) la TV de PADMM-Warm baja a \alert{0.73}; con corte queda entre 1.0 y 1.2.
+\item Sin corte ($\omega_c=4.2$) la TV de PADMM-Warm baja a \alert{0.69}; con corte queda entre 0.96 y 1.16.
 \item La TV prefiere \alert{escalones} planos con pocos saltos.
 \item El corte de banda \alert{prohíbe} escalones: tienen todas las frecuencias.
 \item Con las dos a la vez, el optimizador cambia escalones por oscilaciones suaves, que tienen más TV.
@@ -166,14 +176,15 @@ $5\pi$ & 3.27 & $3.5^\circ$ & \alert{0.996}\\
 
 \begin{frame}{Conclusiones}
 \begin{enumerate}
-\item La compensación fidelidad contra suavidad de Song \alert{se replica}: rangos y orden coinciden; los decimales no se pueden sin las semillas del autor.
-\item Los intervalos anchos vienen de semillas atascadas por simetría: mejor reportar \alert{mediana y fracción que converge}.
-\item Un solo armónico basta: $F=0.986$.
+\item La Tabla I de Song para el qubit \alert{se reproduce exactamente}: fidelidad, intervalo, variación total y exceso de banda.
+\item El paper no escribe dos convenciones que cambian los números: \alert{corte en ciclos} y \alert{exceso sobre Fourier}.
+\item Los intervalos anchos vienen de semillas atascadas por simetría: mejor reportar mediana y fracción que converge.
+\item Un solo armónico da 0.982 contra 0.991 del paper, con una semilla atascada más.
 \item El 0.89 del pulso constante es un \alert{óptimo local}; un giro de $5\pi$ da 0.996.
 \item TV y corte de banda compiten entre sí.
 \end{enumerate}
-\vspace{4pt}
-{\small Limitaciones: solo el qubit; sin Krotov, qutrit, dos qubits ni robustez. Código reproducible con semillas fijas. Uso de IA declarado en el informe.}
+\vspace{2pt}
+{\small Limitaciones: solo el qubit; sin Krotov, qutrit, dos qubits ni robustez. Uso de IA declarado en el informe.}
 \end{frame}
 
 \begin{frame}[standout]

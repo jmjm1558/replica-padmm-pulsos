@@ -1,8 +1,8 @@
 """Aporte propio: cuánta fidelidad cuesta exigir un pulso con menos ancho de banda.
 
 Se repite PADMM y PADMM-Warm con las 10 semillas para varios cortes wc.
-Las frecuencias que existen con T = 4.8 son múltiplos de 2 pi / T = 1.309, así
-que cada wc deja pasar un número entero de armónicos.
+Las frecuencias que existen con T = 4.8 son múltiplos de 1/T = 0.208 ciclos por
+unidad de tiempo, así que cada wc deja pasar un número entero de armónicos.
 
 Uso:
     python aporte.py
@@ -20,8 +20,9 @@ from pulsos.optimizadores import padmm, padmm_warm, pulso_inicial
 from pulsos.restricciones import frecuencias, variacion_total
 from replicar import intervalo_t
 
-# 0.5 deja solo la componente constante; 27 deja pasar todo (no hay corte).
-CORTES = [0.5, 1.8, 3.0, 4.5, 6.0, 8.0, 11.0, 27.0]
+# 0.1 deja solo la componente constante; 1.8 es el corte del paper (8 armónicos);
+# 4.2 deja pasar todo (Nyquist = 1 / (2 dt) = 4.17).
+CORTES = [0.1, 0.3, 0.5, 0.7, 0.9, 1.3, 1.8, 4.2]
 
 
 def correr(wc, semilla):

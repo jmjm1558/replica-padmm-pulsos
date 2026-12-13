@@ -39,7 +39,7 @@
 \thispagestyle{empty}
 \begin{center}
 {\sffamily\bfseries\LARGE\color{acento} Pulsos de control con restricciones para un qubit:\\[2pt]
-replicación de ADMM proximal inexacto y costo en fidelidad del ancho de banda}\\[10pt]
+replicación exacta de ADMM proximal inexacto y costo en fidelidad del ancho de banda}\\[10pt]
 {\large Juan Miguel Jiménez Mayorga}\\[2pt]
 {\small Computación Cuántica, Universidad Nacional de Colombia, 2026-II. Prof.\ Alcides Montoya Cañola. Proyecto 5.}\\[2pt]
 {\small Código: \texttt{replica-padmm-pulsos} (GitHub Classroom)}
@@ -47,14 +47,14 @@ replicación de ADMM proximal inexacto y costo en fidelidad del ancho de banda}\
 
 \vspace{-2pt}
 \begin{quote}\small
-\textbf{Resumen.} Replicamos el resultado central de Song (arXiv:2603.13020): el diseño de pulsos para una compuerta X en un qubit con deriva, cuando el pulso debe ser acotado, suave y de banda limitada. Implementamos desde cero el propagador, el gradiente exacto de la fidelidad, GRAPE, L-BFGS-B, PADMM y PADMM-Warm, con 10 semillas. Las cuatro fidelidades medias del paper caen dentro de nuestros intervalos de confianza y el orden entre métodos se mantiene: L-BFGS-B llega a $F=1$ con pulsos ruidosos y PADMM da pulsos sin contenido fuera de banda a cambio de fidelidad. Mostramos que los intervalos anchos vienen de semillas atascadas en $F\approx0$, donde el gradiente se anula. Como aporte, barremos el corte de frecuencia: con un solo armónico PADMM-Warm alcanza $F=0.986$ (mediana), y el pulso constante se queda en $0.89$, un óptimo local que explicamos con la inclinación del eje de giro por la deriva.
+\textbf{Resumen.} Replicamos el resultado central de Song (arXiv:2603.13020): pulsos para una compuerta X en un qubit con deriva cuando el pulso debe ser acotado, suave y de banda limitada. Implementamos desde cero el propagador, el gradiente exacto, GRAPE, L-BFGS-B, PADMM y PADMM-Warm. Con las semillas del autor reproducimos su Tabla I al último decimal publicado: las doce cifras de fidelidad media, intervalo y variación total, y el exceso de banda. Para lograrlo identificamos dos convenciones que el paper no escribe: el corte de frecuencia está en ciclos por unidad de tiempo y el exceso de banda se mide sobre los coeficientes de Fourier. Los intervalos anchos vienen de semillas atascadas donde el gradiente se anula. Como aporte, barremos el corte: con un solo armónico PADMM-Warm conserva una fidelidad mediana de 0.982, contra 0.991 con el corte del paper, a cambio de más semillas atascadas.
 \end{quote}
 
 \section{Introducción}
 
 Una compuerta cuántica real se implementa con pulsos de control: campos de microondas o láser cuya amplitud en el tiempo hace girar al qubit hasta la operación deseada. El método clásico para diseñarlos, GRAPE \cite{khaneja}, sube por el gradiente de la fidelidad sin mirar cómo queda el pulso. El resultado suele tener saltos bruscos y contenido de alta frecuencia que el hardware no puede generar: los generadores tienen ancho de banda finito y los filtros deforman los cambios rápidos. La práctica común es optimizar primero y filtrar después, lo que baja la fidelidad sin control.
 
-Song \cite{song} propone meter las restricciones dentro de la optimización. El costo combina la infidelidad con una norma $\ell_1$ (poca amplitud) y la variación total (pocos saltos), y el pulso se obliga a estar en una caja de amplitud y en una banda de frecuencia. Como esos términos no son derivables, usa ADMM \cite{boyd}, que separa el problema en partes con solución cerrada. La pregunta que estudia es la compensación entre fidelidad y complejidad del pulso.
+Song \cite{song} propone meter las restricciones dentro de la optimización. El costo combina la infidelidad con una norma $\ell_1$ (poca amplitud) y la variación total (pocos saltos), y el pulso se obliga a estar en una caja de amplitud y en una banda de frecuencia. Como esos términos no son derivables, usa ADMM \cite{boyd}, que separa el problema en partes con solución cerrada.
 
 Este trabajo replica la tarea más simple del paper, la compuerta X en un qubit, y agrega un barrido del corte de frecuencia para medir cuánta fidelidad cuesta cada armónico que se quita.
 
@@ -92,17 +92,16 @@ Al final el pulso se proyecta a $\mathcal{A}\cap\mathcal{B}$ con proyecciones al
 
 \subsection{Comparación y parámetros}
 
-GRAPE (descenso de gradiente con la caja de amplitud, 120 iteraciones) y L-BFGS-B de SciPy \cite{byrd,scipy} (máximo 80 iteraciones, solo la caja) sirven de referencia sin restricciones de forma. Los cuatro métodos arrancan del mismo pulso aleatorio para cada semilla. Los parámetros vienen de la Tabla 2 de la v1 del paper: $u_{\max}=4$, escala inicial $0.02$, $\lambda_1=5\times10^{-4}$, $\lambda_{TV}=8\times10^{-4}$, $\rho=1$, $\omega_c=1.8$, 120 iteraciones externas. Métricas: $F$, variación total $\mathrm{TV}=\sum_{m,k}|u_m[k+1]-u_m[k]|$ y exceso de banda.
+GRAPE (descenso de gradiente con la caja de amplitud, 120 iteraciones) y L-BFGS-B de SciPy \cite{byrd,scipy} (máximo 80 iteraciones, solo la caja) sirven de referencia sin restricciones de forma. Los cuatro métodos arrancan del mismo pulso aleatorio para cada semilla. Los parámetros y las semillas $\{3, 7, 11, 19, 23, 29, 31, 37, 41, 43\}$ vienen de la v1 del paper (Tablas 1 y 2 y sección 3): $u_{\max}=4$, escala inicial $0.02$, $\lambda_1=5\times10^{-4}$, $\lambda_{TV}=8\times10^{-4}$, $\rho=1$, $\omega_c=1.8$, 120 iteraciones externas. Métricas: $F$, variación total $\mathrm{TV}=\sum_{m,k}|u_m[k+1]-u_m[k]|$ y exceso de banda.
 
-\textbf{Supuestos.} El paper no publica código y deja abiertos varios detalles. Los fijamos así y los declaramos:
+\textbf{Lo que el paper no escribe.} El código no es público. Fijamos cuatro detalles y los dejamos en el código como supuestos; la coincidencia exacta de la Tabla~\ref{tab:rep} indica que los cuatro son los del autor:
 \begin{itemize}
-\item Semillas 20 a 29 (el paper solo nombra la 29).
-\item Pulso inicial: ruido gaussiano de escala 0.02 por tramo. La TV de GRAPE casi no se mueve del ruido inicial y coincide con la del paper (1.86 frente a 1.78), lo que apoya esta lectura.
-\item Paso de GRAPE 0.2, elegido en semillas aparte (100 a 109). Con 0.1 GRAPE casi no sale de $F=0$ y con 0.5 llega siempre a 1.
-\item $\omega_c$ como frecuencia angular. Con $T=4.8$ las frecuencias posibles son múltiplos de $2\pi/T = 1.309$, así que $\omega_c=1.8$ deja pasar la constante y un armónico.
-\item Exceso de banda $=\|u-P_{\mathcal{B}}(u)\|^2$; el paper no da su fórmula, por eso solo comparamos el orden de magnitud.
-\item Quedan fuera Krotov (el paper usa el paquete \texttt{krotov}, que depende de QuTiP), el qutrit y el entrelazador de dos qubits.
+\item Pulso inicial: ruido gaussiano de desviación 0.02 por tramo, con el generador por defecto de NumPy iniciado con la semilla.
+\item Paso de GRAPE 0.2, elegido en semillas aparte (100 a 109), como hace el autor con sus hiperparámetros.
+\item El corte $\omega_c$ en ciclos por unidad de tiempo. Con $T=4.8$ los armónicos son múltiplos de $1/T = 0.208$, así que $\omega_c=1.8$ deja pasar la constante y 8 armónicos.
+\item Exceso de banda $=\sum_{m}\sum_{f_k>\omega_c}|\tilde u_m(f_k)|^2$, con $\tilde u$ la transformada de Fourier discreta de cada canal (solo frecuencias positivas).
 \end{itemize}
+Quedan fuera Krotov (el paper usa el paquete \texttt{krotov}, que depende de QuTiP), el qutrit y el entrelazador de dos qubits.
 
 \section{Resultados de la replicación}
 
@@ -110,18 +109,19 @@ La Tabla~\ref{tab:rep} compara la Tabla I del paper con lo obtenido. El interval
 
 \begin{table}[h]
 \centering\small
-\caption{Replicación de la Tabla I de Song (compuerta X, 10 semillas). F: fidelidad media [IC 95\%]. TV: variación total media. Exceso: energía fuera de banda.}
+\caption{Replicación de la Tabla I de Song (compuerta X, 10 semillas del autor). F: fidelidad media [IC 95\%]. TV: variación total media. Exceso: energía espectral fuera de banda, media.}
 \label{tab:rep}
+\setlength{\tabcolsep}{4pt}\footnotesize
 \begin{tabular}{lcccccc}
 \toprule
 & \multicolumn{2}{c}{Fidelidad} & \multicolumn{2}{c}{TV} & \multicolumn{2}{c}{Exceso de banda}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
 Método & Paper & Obtenida & Paper & Obt. & Paper & Obt.\\
 \midrule
-GRAPE & 0.7491 & 0.7949 [0.542, 1.000] & 1.781 & 1.862 & 1.24 & 0.345\\
-L-BFGS-B & 1.0000 & 1.0000 [1.000, 1.000] & 2.958 & 2.552 & 49.5 & 8.28\\
-PADMM & 0.6306 & 0.4787 [0.207, 0.750] & 0.748 & 0.435 & $2\times10^{-30}$ & 0\\
-PADMM-Warm & 0.8741 & 0.8138 [0.548, 1.000] & 1.043 & 0.845 & $3\times10^{-30}$ & $10^{-33}$\\
+GRAPE & 0.7491 [0.5012, 0.9971] & 0.7491 [0.5012, 0.9971] & 1.781 & 1.781 & 1.24 & 1.24\\
+L-BFGS-B & 1.0000 [1.0000, 1.0000] & 1.0000 [1.0000, 1.0000] & 2.958 & 2.958 & 49.5 & 49.5\\
+PADMM & 0.6306 [0.3581, 0.9032] & 0.6306 [0.3581, 0.9032] & 0.748 & 0.748 & $2.3\times10^{-30}$ & $1.1\times10^{-30}$\\
+PADMM-Warm & 0.8741 [0.6794, 1.0000] & 0.8741 [0.6794, 1.0000] & 1.043 & 1.043 & $2.5\times10^{-30}$ & $2.0\times10^{-30}$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -129,47 +129,47 @@ PADMM-Warm & 0.8741 & 0.8138 [0.548, 1.000] & 1.043 & 0.845 & $3\times10^{-30}$ 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{../figuras/replicacion.png}
-\caption{Fidelidad y variación total por método. Puntos claros: cada semilla. Punto grande: media obtenida. Rombo: valor del paper. Las semillas en $F\approx0$ arrastran la media hacia abajo.}
+\caption{Fidelidad y variación total por método. Puntos claros: cada semilla. Punto grande: media obtenida. Rombo: valor del paper. Las semillas cerca de $F=0$ arrastran la media hacia abajo.}
 \label{fig:rep}
 \end{figure}
 
-\textbf{Lo que se replica.} Las cuatro fidelidades del paper caen dentro de nuestros intervalos. El orden se mantiene en las tres métricas: en fidelidad L-BFGS-B $>$ PADMM-Warm $>$ GRAPE $>$ PADMM, y en suavidad PADMM es el más suave y L-BFGS-B el más ruidoso. Los dos métodos con restricción de banda quedan con exceso en el nivel del redondeo numérico, igual que en el paper; los que no la tienen quedan con exceso de orden 1 a 10. La TV de GRAPE y la de PADMM-Warm quedan a menos del 20\% de las del paper.
+\textbf{Lo que se replica.} Todo lo que publica la Tabla I para esta tarea. Las cuatro fidelidades medias, sus intervalos y las cuatro variaciones totales coinciden en todos los decimales publicados, y el exceso de banda coincide en las tres cifras de GRAPE y L-BFGS-B. En PADMM y PADMM-Warm el exceso es del orden de $10^{-30}$ en los dos trabajos: es el error de redondeo de la FFT, y su valor exacto depende de detalles de la aritmética. Que diez semillas den las mismas medias al cuarto decimal en los cuatro métodos indica que la implementación hace, paso a paso, las mismas cuentas que la del autor.
 
-\textbf{Lo que no se replica en decimales.} Las medias difieren hasta en 0.15 (PADMM). Con 10 semillas y fidelidades que se reparten entre 0 y 1 eso es esperable: un intervalo tiene ancho de $\pm0.27$. Sin las semillas ni el pulso inicial exactos del autor no hay forma de igualar los decimales; lo que sí se puede comparar es el rango y el orden, y ambos coinciden.
+\textbf{Cómo se llegó.} La primera versión usaba las semillas 20 a 29, porque creímos que el paper solo nombraba la 29, y leía $\omega_c$ en radianes por unidad de tiempo. Con eso las medias caían dentro de los intervalos del paper pero no coincidían (PADMM daba 0.479 y PADMM-Warm 0.814). Al usar las semillas que da la v1, GRAPE y L-BFGS-B coincidieron de inmediato. En el barrido del corte, el valor $\omega_c=11$ en radianes reproducía las cifras de PADMM del paper, y $1.8\times2\pi = 11.3$: el autor da su corte en ciclos. El exceso de banda salía 20.6 veces más pequeño que el del paper en los dos métodos sin restricción; medirlo sobre los coeficientes de Fourier en vez de sobre el pulso en el tiempo da exactamente sus valores. Dejamos este recorrido escrito porque esas dos convenciones no aparecen en ninguna de las dos versiones del paper.
 
-\textbf{Por qué los intervalos son tan anchos.} La Figura~\ref{fig:rep} muestra que no es ruido repartido: en GRAPE y PADMM-Warm ocho de diez semillas llegan a $F>0.92$ y las otras dos quedan cerca de cero (semillas 24 y 29; en PADMM también la 25). La causa es el arranque. El pulso inicial es muy pequeño, así que $U_N\approx I$ y $\Tr(\sigma_x^\dagger I)=0$. Como $\partial F/\partial u \propto \Tr(\sigma_x^\dagger U_N)$, el gradiente también es casi cero y los métodos de gradiente con paso fijo no salen. L-BFGS-B sí sale en todas: su primer paso se normaliza por el tamaño del gradiente, así que un gradiente diminuto no lo frena. Las medianas cuentan mejor la tendencia: GRAPE 0.945, PADMM 0.487, PADMM-Warm 0.986 y L-BFGS-B 1.000.
+\textbf{Por qué los intervalos son tan anchos.} La Figura~\ref{fig:rep} muestra que no es ruido repartido: en GRAPE y PADMM-Warm la mayoría de semillas llega a $F>0.9$ y una o dos quedan muy abajo (la 41 en los tres métodos de paso fijo, la 29 en GRAPE y PADMM); PADMM tiene más semillas bajas. La causa es el arranque. El pulso inicial es muy pequeño, así que $U_N\approx I$ y $\Tr(\sigma_x^\dagger I)=0$. Como $\partial F/\partial u \propto \Tr(\sigma_x^\dagger U_N)$, el gradiente también es casi cero y los métodos de gradiente con paso fijo no salen. L-BFGS-B sí sale en todas: su primer paso se normaliza por el tamaño del gradiente, así que un gradiente diminuto no lo frena. Las medianas cuentan mejor la tendencia: GRAPE 0.935, PADMM 0.793, PADMM-Warm 0.991 y L-BFGS-B 1.000. La TV de L-BFGS-B tiene el mismo problema al revés: dos semillas (19 y 43) terminan con TV cercana a 7.5 y suben la media a 2.96, cuando la mediana es 1.87.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{../figuras/pulsos_semilla20.png}
-\caption{Pulsos de la semilla 20. L-BFGS-B ($F=1.000$) tiene saltos y espectro plano hasta la frecuencia de Nyquist. PADMM-Warm ($F=0.998$) es suave y su espectro cae más de doce órdenes de magnitud justo después del corte $\omega_c=1.8$.}
+\includegraphics[width=\linewidth]{../figuras/pulsos_semilla7.png}
+\caption{Pulsos de la semilla 7. L-BFGS-B ($F=1.0000$) tiene saltos pequeños en todo el pulso y espectro plano hasta la frecuencia de Nyquist. PADMM-Warm ($F=0.9995$) sigue la misma forma sin esos saltos y su espectro cae más de doce órdenes de magnitud justo después del corte $\omega_c=1.8$.}
 \label{fig:pulsos}
 \end{figure}
 
-\textbf{Cómo son los pulsos.} La Figura~\ref{fig:pulsos} muestra la diferencia en forma. Los dos llevan $u_x\approx-0.63$ durante 4.8 unidades de tiempo, que es un giro de $\pi$ alrededor de $x$: la compuerta X. La diferencia está en los detalles. L-BFGS-B corrige la deriva con saltos de un tramo a otro, y PADMM-Warm hace la misma corrección con una sola oscilación lenta en $u_y$. Ambos llegan a $F\approx1$, pero solo el segundo lo podría reproducir un generador con ancho de banda finito.
+\textbf{Cómo son los pulsos.} La Figura~\ref{fig:pulsos} muestra la diferencia en forma. Los dos llevan $u_x\approx-0.63$ durante 4.8 unidades de tiempo, que es un giro de $\pi$ alrededor de $x$: la compuerta X. Los dos llevan también una rampa en $u_y$ de $+0.3$ a $-0.3$, que corrige la deriva. La diferencia está en los saltos pequeños: L-BFGS-B los tiene en todo el pulso y PADMM-Warm no. En $u_y$, PADMM-Warm muestra un escalón en el primer y el último tramo. Es un efecto de la FFT, que trata el pulso como periódico: la rampa termina en $-0.3$ y vuelve a empezar en $+0.3$, y ese salto entre el final y el inicio no se puede representar con 8 armónicos.
 
 \section{Aporte: cuánta fidelidad cuesta cada armónico}
 
-El paper fija $\omega_c=1.8$. Repetimos PADMM y PADMM-Warm con 10 semillas para ocho cortes, desde 0.5 (solo la componente constante) hasta 27 (todas las frecuencias, sin corte).
+El paper fija $\omega_c=1.8$, que deja 8 armónicos. Repetimos PADMM y PADMM-Warm con las 10 semillas para ocho cortes, desde 0.1 (solo la componente constante) hasta 4.2 (todas las frecuencias hasta Nyquist, $1/(2\Delta t)=4.17$).
 
 \begin{table}[h]
 \centering\small
-\caption{Barrido del corte de frecuencia. Mediana de 10 semillas.}
+\caption{Barrido del corte de frecuencia (ciclos por unidad de tiempo). Mediana de 10 semillas y número de semillas con $F>0.9$. La fila de 1.8 es la configuración del paper.}
 \label{tab:aporte}
-\begin{tabular}{ccccccc}
+\begin{tabular}{cccccccc}
 \toprule
-& & \multicolumn{2}{c}{PADMM} & \multicolumn{2}{c}{PADMM-Warm}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-$\omega_c$ & Armónicos & $F$ & TV & $F$ & TV\\
+& & \multicolumn{3}{c}{PADMM} & \multicolumn{3}{c}{PADMM-Warm}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$\omega_c$ & Armónicos & $F$ & TV & $F>0.9$ & $F$ & TV & $F>0.9$\\
 \midrule
-0.5 & 0 & 0.158 & 0.000 & 0.892 & 0.000\\
-1.8 & 1 & 0.487 & 0.423 & 0.986 & 0.993\\
-3.0 & 2 & 0.816 & 0.797 & 0.990 & 1.130\\
-4.5 & 3 & 0.803 & 0.831 & 0.991 & 1.178\\
-6.0 & 4 & 0.829 & 0.889 & 0.992 & 1.198\\
-8.0 & 6 & 0.856 & 0.921 & 0.993 & 1.192\\
-11.0 & 8 & 0.874 & 0.947 & 0.993 & 1.209\\
-27.0 & 20 & 0.888 & 0.637 & 0.994 & 0.733\\
+0.1 & 0 & 0.127 & 0.000 & 0 & 0.885 & 0.000 & 4\\
+0.3 & 1 & 0.473 & 0.413 & 3 & 0.982 & 0.961 & 7\\
+0.5 & 2 & 0.643 & 0.645 & 4 & 0.988 & 1.108 & 7\\
+0.7 & 3 & 0.627 & 0.674 & 4 & 0.989 & 1.148 & 7\\
+0.9 & 4 & 0.700 & 0.761 & 3 & 0.990 & 1.161 & 8\\
+1.3 & 6 & 0.773 & 0.820 & 5 & 0.990 & 1.137 & 8\\
+\textbf{1.8} & \textbf{8} & \textbf{0.793} & \textbf{0.838} & \textbf{5} & \textbf{0.991} & \textbf{1.147} & \textbf{8}\\
+4.2 & 20 & 0.848 & 0.597 & 5 & 0.993 & 0.694 & 8\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -181,29 +181,30 @@ $\omega_c$ & Armónicos & $F$ & TV & $F$ & TV\\
 \label{fig:aporte}
 \end{figure}
 
-\textbf{El primer armónico es casi todo.} Con PADMM-Warm, pasar de cero a un armónico sube la fidelidad mediana de 0.892 a 0.986. Los diecinueve armónicos siguientes solo agregan 0.008 (Tabla~\ref{tab:aporte}, Figura~\ref{fig:aporte}a). Para esta tarea, un pulso con una sola oscilación lenta por canal hace casi todo el trabajo, y el corte del paper ($\omega_c=1.8$) está justo en el punto donde la curva se aplana. PADMM sin arranque en caliente sube más despacio y queda siempre por debajo, porque más semillas se atascan en $F\approx0$ (la banda de cuartiles es ancha).
+\textbf{El primer armónico es casi todo.} Con PADMM-Warm, pasar de cero a un armónico sube la fidelidad mediana de 0.885 a 0.982. Los diecinueve armónicos siguientes solo agregan 0.011 (Tabla~\ref{tab:aporte}, Figura~\ref{fig:aporte}a). Frente a la configuración del paper, cortar en 0.3 en vez de 1.8 reduce el ancho de banda seis veces y baja la mediana de 0.991 a 0.982. El costo real está en otro lado: una semilla más se queda por debajo de 0.9 (7 de 10 contra 8 de 10) y la media baja de 0.874 a 0.796. Con menos armónicos el optimizador tiene menos formas de escapar del arranque plano. PADMM sin arranque en caliente sube más despacio y queda siempre por debajo.
 
-\textbf{Por qué el pulso constante se queda en 0.89.} Con $u_x$ constante el qubit gira alrededor de un eje fijo que la deriva inclina hacia $z$ un ángulo $\theta=\arcsin(\omega/\Omega)$, con $\Omega=\sqrt{u_x^2+\omega^2}$ la frecuencia de giro. Un giro de $\pi$ en $T=4.8$ pide $\Omega=\pi/T=0.654$, así que $\theta=17.8^\circ$ y $F=\cos^2\theta=0.907$. Pero ese no es un límite físico. Si el pulso gira $3\pi$ o $5\pi$ en el mismo tiempo, $\Omega$ crece y la deriva pesa menos: $F=0.990$ con $u_x=1.95$ y $F=0.996$ con $u_x=3.27$, ambos dentro de $u_{\max}=4$ (script \texttt{pulso\_constante.py}; la fórmula y la simulación coinciden en los cuatro decimales). El optimizador no llega ahí porque arranca de un pulso casi nulo y se queda en la rama de menor amplitud, el giro de $\pi$. La penalización $\ell_1$ también empuja hacia esa rama, aunque con $\lambda_1=5\times10^{-4}$ no alcanza a decidir. El 0.89 medido es entonces un óptimo local, no el costo real de quitar todos los armónicos.
+\textbf{Por qué el pulso constante se queda en 0.89.} Con $u_x$ constante el qubit gira alrededor de un eje fijo que la deriva inclina hacia $z$ un ángulo $\theta=\arcsin(\omega/\Omega)$, con $\Omega=\sqrt{u_x^2+\omega^2}$ la frecuencia de giro. Un giro de $\pi$ en $T=4.8$ pide $\Omega=\pi/T=0.654$, así que $\theta=17.8^\circ$ y $F=\cos^2\theta=0.907$. Pero ese no es un límite físico. Si el pulso gira $3\pi$ o $5\pi$ en el mismo tiempo, $\Omega$ crece y la deriva pesa menos: $F=0.990$ con $u_x=1.95$ y $F=0.996$ con $u_x=3.27$, ambos dentro de $u_{\max}=4$ (script \texttt{pulso\_constante.py}; la fórmula y la simulación coinciden en los cuatro decimales). El optimizador no llega ahí porque arranca de un pulso casi nulo y se queda en la rama de menor amplitud, el giro de $\pi$. La penalización $\ell_1$ también empuja hacia esa rama, aunque con $\lambda_1=5\times10^{-4}$ no alcanza a decidir. El 0.885 medido es entonces un óptimo local, no el costo real de quitar todos los armónicos.
 
-\textbf{La variación total y el corte de banda no miden la misma suavidad.} Sin corte ($\omega_c=27$) la TV mediana de PADMM-Warm baja a 0.73, menos que con cualquier corte intermedio (1.0 a 1.2). La penalización de TV prefiere pulsos hechos de escalones planos con pocos saltos, y el corte de banda prohíbe los escalones porque tienen todas las frecuencias. Al imponer los dos a la vez el optimizador cambia escalones por oscilaciones suaves, que tienen más TV. La Figura~\ref{fig:aporte}b lo muestra como puntos que no siguen una curva monótona. Quien diseñe para hardware tiene que elegir cuál de las dos restricciones refleja la limitación real del equipo.
+\textbf{La variación total y el corte de banda no miden la misma suavidad.} Sin corte ($\omega_c=4.2$) la TV mediana de PADMM-Warm baja a 0.69, menos que con cualquier corte entre 0.3 y 1.8 (0.96 a 1.16). La penalización de TV prefiere pulsos hechos de escalones planos con pocos saltos, y el corte de banda prohíbe los escalones porque tienen todas las frecuencias. Al imponer los dos a la vez el optimizador cambia escalones por oscilaciones suaves, que tienen más TV. La Figura~\ref{fig:aporte}b lo muestra como puntos que no siguen una curva monótona. Quien diseñe para hardware tiene que elegir cuál de las dos restricciones refleja la limitación real del equipo.
 
 \section{Discusión}
 
-\textbf{Qué tan buena es la replicación.} Se reproduce lo que el paper afirma: PADMM logra pulsos dentro de banda y con menos variación a cambio de fidelidad, y el arranque en caliente recupera buena parte de esa fidelidad. No se reproducen los decimales, y con la información publicada no se puede. Las diferencias más grandes (PADMM, exceso de banda de L-BFGS-B) caen en los dos puntos que más dependen de lo no publicado: el pulso inicial, que decide cuántas semillas se atascan, y la fórmula del exceso de banda.
+\textbf{Qué tan buena es la replicación.} Es exacta en todo lo que la Tabla I publica para la tarea del qubit. Eso confirma el resultado del paper (PADMM da pulsos dentro de banda y con menos variación a cambio de fidelidad, y el arranque en caliente recupera buena parte de esa fidelidad), y también fija dos convenciones que el texto no da: las unidades del corte y la definición del exceso de banda. Sin ellas un lector que reimplemente el método obtiene otros números y no tiene cómo saber por qué.
 
-\textbf{La media no es el estadístico adecuado.} El paper reporta medias con intervalos de $\pm0.25$. Nuestros datos muestran que la distribución es bimodal: casi todas las semillas convergen y unas pocas quedan en cero por la simetría del arranque. La media mezcla dos fenómenos distintos. Reportar la mediana y la fracción de semillas que converge (8 de 10 para GRAPE y PADMM-Warm, 2 de 10 para PADMM con $F>0.9$, 10 de 10 para L-BFGS-B) describe mejor el método.
+\textbf{La media no es el estadístico adecuado.} El paper reporta medias con intervalos de $\pm0.25$. Los datos muestran que la distribución es bimodal: casi todas las semillas convergen y unas pocas quedan cerca de cero por la simetría del arranque. La media mezcla dos fenómenos distintos. Reportar la mediana y la fracción de semillas que converge (con $F>0.9$: 6 de 10 para GRAPE, 5 para PADMM, 8 para PADMM-Warm y 10 para L-BFGS-B) describe mejor el método.
 
 \textbf{Un arreglo barato para el atasco.} Si el atasco viene de que $\Tr(\sigma_x^\dagger U_N)=0$ en $U_N=I$, basta con un pulso inicial que ya gire algo hacia $x$, por ejemplo una constante pequeña en $u_x$ más el ruido. No lo probamos; es la siguiente prueba natural.
 
-\textbf{Limitaciones.} Solo la tarea de un qubit; sin Krotov, sin el qutrit con fuga y sin la tarea de dos qubits. Sin el análisis de robustez del paper (desintonía, error de amplitud y deriva). Diez semillas dan intervalos anchos; con las semillas atascadas identificadas, cien semillas cerrarían la comparación de medias.
+\textbf{Limitaciones.} Solo la tarea de un qubit; sin Krotov, sin el qutrit con fuga y sin la tarea de dos qubits. Sin el análisis de robustez del paper (desintonía, error de amplitud y deriva). Diez semillas dan intervalos anchos; con las semillas atascadas identificadas, cien semillas darían una comparación de medias más firme.
 
 \section{Conclusiones}
 
 \begin{itemize}
-\item La compensación fidelidad contra suavidad de Song se reproduce en la compuerta X de un qubit: los cuatro valores de fidelidad del paper caen dentro de nuestros intervalos y el orden entre métodos se mantiene en fidelidad, variación total y exceso de banda.
-\item Los intervalos anchos vienen de semillas atascadas en $F\approx0$, donde el gradiente se anula por simetría. La mediana y la fracción de semillas que convergen describen mejor a cada método.
-\item Con PADMM-Warm un solo armónico basta para $F=0.986$; el resto del espectro aporta menos de 0.01.
-\item El pulso constante se queda en $F\approx0.89$ por un óptimo local (giro de $\pi$ con eje inclinado), no por un límite físico: un giro de $5\pi$ constante llega a 0.996.
+\item La Tabla I de Song para la compuerta X en un qubit se reproduce exactamente: fidelidad media, intervalo, variación total y exceso de banda de los cuatro métodos.
+\item El paper deja sin escribir dos convenciones que cambian los números: el corte de frecuencia va en ciclos por unidad de tiempo y el exceso de banda se mide sobre los coeficientes de Fourier.
+\item Los intervalos anchos vienen de semillas atascadas por simetría. La mediana y la fracción de semillas que convergen describen mejor a cada método.
+\item Con PADMM-Warm un solo armónico da una mediana de 0.982 contra 0.991 con el corte del paper, seis veces más ancho; el costo es una semilla atascada más.
+\item El pulso constante se queda en $F\approx0.89$ por un óptimo local (giro de $\pi$ con eje inclinado), no por un límite físico: un giro constante de $5\pi$ llega a 0.996.
 \item Variación total y corte de banda son dos nociones de suavidad que compiten entre sí.
 \end{itemize}
 
@@ -222,7 +223,6 @@ Siguiendo la política del curso, declaro el uso de un asistente de IA (Claude, 
 \bibitem{byrd} R. H. Byrd, P. Lu, J. Nocedal y C. Zhu, \emph{A limited memory algorithm for bound constrained optimization}, SIAM J. Sci. Comput. \textbf{16}(5), 1190--1208 (1995).
 \bibitem{almohy} A. H. Al-Mohy y N. J. Higham, \emph{Computing the Fréchet derivative of the matrix exponential, with an application to condition number estimation}, SIAM J. Matrix Anal. Appl. \textbf{30}(4), 1639--1657 (2009).
 \bibitem{scipy} P. Virtanen \emph{et al.}, \emph{SciPy 1.0: fundamental algorithms for scientific computing in Python}, Nat. Methods \textbf{17}, 261--272 (2020).
-\bibitem{nielsen} M. A. Nielsen e I. L. Chuang, \emph{Quantum Computation and Quantum Information}, Cambridge University Press (2010).
 \end{thebibliography}
 
 \end{document}

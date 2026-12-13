@@ -32,14 +32,23 @@ Las semillas son fijas: dos corridas dan exactamente los mismos números.
 - `informe/informe.pdf`: informe tipo paper (fuente en `informe.tex`, se compila con `pdflatex` desde esa carpeta).
 - `presentacion/presentacion.pdf`: diapositivas de la presentación (Beamer, misma forma de compilar).
 
-## Lo que el paper no dice y aquí se supuso
+## Resultado
 
-- Semillas 20 a 29 (el paper solo nombra la 29).
-- Pulso inicial: ruido gaussiano de escala 0.02 por tramo. La variación total de GRAPE
-  (1.86 aquí, 1.781 en el paper) casi no se mueve del ruido inicial, lo que apoya esta lectura.
+Con las semillas del autor se reproduce la Tabla I del paper para la compuerta X en un qubit
+en todos los decimales publicados: fidelidad media, intervalo del 95 %, variación total y
+exceso de banda de GRAPE, L-BFGS-B, PADMM y PADMM-Warm (`resultados/qubit_x_tabla.md`).
+
+## Lo que el paper no dice y cómo se resolvió
+
+La coincidencia exacta indica que estas cuatro elecciones son las del autor:
+
+- Semillas 3, 7, 11, 19, 23, 29, 31, 37, 41, 43 (las da la v1, sección 3).
+- Pulso inicial: ruido gaussiano de desviación 0.02 por tramo con `np.random.default_rng(semilla)`.
 - Paso de GRAPE 0.2, elegido en las semillas 100 a 109. Con 0.1 GRAPE casi no sale de F = 0
   y con 0.5 llega siempre a F = 1.
-- El corte wc se toma como frecuencia angular (rad por unidad de tiempo).
-- Exceso de banda = ||u - P_B(u)||^2. El paper no da la fórmula, por eso solo se compara
-  el orden de magnitud.
-- Krotov, el qutrit y el entrelazador de dos qubits del paper no están incluidos.
+- El corte wc está en ciclos por unidad de tiempo (`np.fft.rfftfreq`, sin 2 pi). Leído en
+  radianes, PADMM da 0.469 en vez de 0.6306 con estas mismas semillas.
+- Exceso de banda = suma de |coeficiente de rfft|^2 por encima del corte, en todos los canales.
+  La energía en el tiempo, ||u - P_B(u)||^2, da unas 20 veces menos.
+
+Krotov, el qutrit y el entrelazador de dos qubits del paper no están incluidos.

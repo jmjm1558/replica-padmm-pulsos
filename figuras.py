@@ -58,7 +58,7 @@ def figura_replicacion(filas, salida):
     plt.close(fig)
 
 
-def figura_pulsos(pulsos, salida, semilla=20):
+def figura_pulsos(pulsos, salida, semilla=7):
     """Pulso de L-BFGS-B contra PADMM-Warm para una semilla, en el tiempo y en frecuencia."""
     tarea = tarea_qubit_x()
     wc = CONFIG["qubit_x"]["padmm"]["wc"]
@@ -80,7 +80,7 @@ def figura_pulsos(pulsos, salida, semilla=20):
     ejes[2].axvline(wc, color=GRIS, linestyle="--", linewidth=1)
     ejes[2].text(wc, 1e-12, f" corte wc = {wc}", color=TEXTO, fontsize=8)
     ejes[2].set_yscale("log")
-    ejes[2].set_xlabel("frecuencia angular")
+    ejes[2].set_xlabel("frecuencia (ciclos por unidad de tiempo)")
     ejes[2].set_ylabel("|ũ| (escala log)")
     ejes[0].legend(fontsize=8)
     fig.suptitle(f"Pulsos de la semilla {semilla}", fontsize=10, color=TEXTO)
@@ -101,7 +101,7 @@ def figura_aporte(filas, referencia, salida):
                        color=COLOR[m], alpha=0.15, linewidth=0)
         b.scatter(TV, med, s=40, color=COLOR[m], edgecolors="white", linewidths=1, zorder=3, label=m)
         for wc, x, y in zip(cortes, TV, med):
-            if wc in (0.5, 1.8, 27.0):
+            if wc in (0.1, 0.3, 1.8, 4.2):
                 b.annotate(f"wc={wc:g}", (x, y), textcoords="offset points", xytext=(5, -12),
                            fontsize=7, color=TEXTO)
     Fl = [f["fidelidad"] for f in referencia if f["metodo"] == "L-BFGS-B"]
@@ -125,7 +125,7 @@ def main():
     d = Path("figuras")
     d.mkdir(exist_ok=True)
     figura_replicacion(json.loads((r / "qubit_x.json").read_text()), d / "replicacion.png")
-    figura_pulsos(np.load(r / "qubit_x_pulsos.npz"), d / "pulsos_semilla20.png")
+    figura_pulsos(np.load(r / "qubit_x_pulsos.npz"), d / "pulsos_semilla7.png")
     figura_aporte(json.loads((r / "aporte_wc.json").read_text()),
                   json.loads((r / "qubit_x.json").read_text()), d / "aporte_wc.png")
     print("figuras escritas en", d)
