@@ -18,6 +18,8 @@ python replicar.py     # tabla de replicación  -> resultados/qubit_x_tabla.md
 python aporte.py       # barrido del corte wc  -> resultados/aporte_tabla.md
 python figuras.py      # figuras/*.png (necesita las dos anteriores)
 python pulso_constante.py   # por qué el pulso constante se queda en F ~ 0.89
+python animacion.py    # figuras/bloch_semilla19.gif y .mp4: L-BFGS-B contra PADMM-Warm en la esfera de Bloch
+python video_replica.py     # figuras/replica_en_vivo.mp4: grabación de replicar.py a velocidad real (necesita ffmpeg)
 ```
 
 Las semillas son fijas: dos corridas dan exactamente los mismos números.
@@ -25,6 +27,8 @@ Las semillas son fijas: dos corridas dan exactamente los mismos números.
 ## Archivos
 
 - `replicacion.ipynb`: notebook completo, con la verificación del gradiente.
+- `estudio.ipynb`: el mismo trabajo reconstruido paso a paso para estudiarlo (12 secciones, de la esfera
+  de Bloch al barrido de wc), con una pregunta de control al final de cada una. Corre en 1 minuto.
 - `pulsos/modelo.py`: Hamiltoniano, evolución por tramos, fidelidad y gradiente exacto.
 - `pulsos/restricciones.py`: caja, corte de Fourier, umbral suave, variación total.
 - `pulsos/optimizadores.py`: GRAPE, L-BFGS-B, PADMM y PADMM-Warm.

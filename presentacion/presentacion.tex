@@ -28,6 +28,18 @@
 
 \maketitle
 
+\begin{frame}{Verificar un preprint: su tabla, hasta el último decimal}
+\begin{itemize}
+\item Ziwen Song (Jilin University, China), autor único. arXiv:2603.13020, quant-ph.\\
+v1: 13-mar-2026. v2: 11-jul-2026.
+\item Es un \alert{preprint}: no consta revista ni revisión por pares, y el código no es público.
+\item Lo que hice: reprogramarlo desde cero y comprobar sus números.\\
+\alert{La Tabla I del qubit sale igual en todos los decimales publicados.}
+\item Viene de GRAPE (Khaneja 2005, RMN), Krotov (Goerz 2019) y ADMM (Boyd 2011).\\
+Lo nuevo de Song: las reglas del equipo van \alert{dentro} de la optimización, no después.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{El problema: el pulso que da la mejor fidelidad no se puede generar}
 \begin{columns}[T]
 \column{0.5\textwidth}
@@ -60,8 +72,29 @@ F=\left|\tfrac{\Tr(\sigma_x^\dagger U_N)}{2}\right|^2
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Las cuatro reglas del pulso}
+\centering
+\begin{tabular}{lll}
+\toprule
+Regla & En matemática & Para qué\\
+\midrule
+Poca amplitud & $\lambda_1\|u\|_1$ & Menos potencia; empuja valores a cero\\
+Pocos saltos & $\lambda_{TV}\sum_k|u_{k+1}-u_k|$ & Variación total (TV)\\
+Amplitud máxima & $|u|\le u_{\max}=4$ & El amplificador tiene tope\\
+Banda limitada & borrar Fourier $>\omega_c$ & El generador no hace frecuencias altas\\
+\bottomrule
+\end{tabular}
+\vspace{10pt}
+\begin{itemize}
+\item Las dos primeras se castigan en el costo; las dos últimas el pulso final las cumple \alert{sí o sí}.
+\item $\omega_c=1.8$ en \alert{ciclos} por unidad de tiempo: deja pasar 8 armónicos de $1/T=0.208$.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{PADMM: optimizar con restricciones que no se pueden derivar}
 \small
+\textbf{Sin reglas de forma:} GRAPE (paso fijo cuesta abajo) y L-BFGS-B (SciPy, estima la curvatura). Solo respetan $|u|\le4$.\\[2pt]
+\textbf{Con reglas (Song):}
 \[
 \min_u\; 1-F(u) + \lambda_1\|u\|_1 + \lambda_{TV}\|Du\|_1 \quad\text{con}\quad |u|\le u_{\max},\;\; u \text{ sin frecuencias} > \omega_c
 \]
@@ -95,6 +128,21 @@ PADMM-Warm & 0.8741 [0.6794, 1.0000] & 0.8741 [0.6794, 1.0000] & 1.043 & 1.043\\
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Cómo se corrió}
+\begin{columns}[c]
+\column{0.36\textwidth}
+\small
+\begin{itemize}
+\item Portátil: \alert{Intel Core 7 240H}, 16 hilos, sin GPU. Con matrices $2\times2$ la GPU no ayuda.
+\item 4 métodos $\times$ 10 semillas, una semilla por núcleo: \alert{unos 30 s}. Semillas fijas.
+\item Código: \href{https://github.com/jmjm1558/replica-padmm-pulsos}{\small github.com/jmjm1558/replica-padmm-pulsos}
+\end{itemize}
+{\footnotesize \href{run:../figuras/replica_en_vivo.mp4}{Video de la corrida (respaldo)}}
+\column{0.64\textwidth}
+\includegraphics[width=\linewidth,trim=0 300 0 0,clip]{../figuras/replica_en_vivo.png}
+\end{columns}
+\end{frame}
+
 \begin{frame}{Dos convenciones que el paper no escribe}
 \begin{itemize}
 \item Primera versión: semillas 20 a 29 y $\omega_c$ en radianes. PADMM daba \alert{0.479}, no 0.631.
@@ -122,23 +170,20 @@ $\Rightarrow$ se mide sobre los \alert{coeficientes de Fourier}, no sobre el pul
 \end{columns}
 \end{frame}
 
-\begin{frame}{Cómo son los pulsos (semilla 7)}
-\centering
-\includegraphics[width=0.88\linewidth]{../figuras/pulsos_semilla7.png}
+\begin{frame}{Dos caminos a la misma X (semilla 19)}
+\begin{columns}[c]
+\column{0.6\textwidth}
+\includegraphics[width=\linewidth]{../figuras/bloch_semilla19.png}\\
+{\footnotesize \href{run:../figuras/bloch_semilla19.mp4}{Ver la animación}}
+\column{0.4\textwidth}
+\footnotesize
 \begin{itemize}
-\item Los dos hacen $u_x\approx-0.63$ por 4.8: un giro de $\pi$, la compuerta X; y una rampa en $u_y$ que corrige la deriva.
-\item L-BFGS-B ($F=1.0000$) tiene saltos pequeños; PADMM-Warm ($F=0.9995$) no.
-\item El espectro de PADMM-Warm cae 12 órdenes justo después del corte.
+\item L-BFGS-B ($F=1.0000$): $u_x$ pegado al tope $-4$, el qubit da \alert{3.5 vueltas} (giro de $7\pi$).
+\item PADMM-Warm ($F=0.9983$): media vuelta directa.
+\item El exceso de 240 de L-BFGS-B \alert{no son saltos} (el mayor es 0.25): la FFT trata el pulso como periódico y ve la rampa $+3.7\to-3.7$ como un salto.
+\item Semillas 19 y 43 dan el \alert{97\,\%} del exceso medio de L-BFGS-B en la Tabla I.
 \end{itemize}
-\end{frame}
-
-\begin{frame}{Aporte: ¿cuánta fidelidad cuesta cada armónico?}
-\centering
-\includegraphics[width=0.72\linewidth]{../figuras/aporte_wc.png}
-\begin{itemize}
-\item PADMM-Warm: 0 armónicos $\to F=0.885$; \alert{1 armónico $\to 0.982$}; corte del paper (8) $\to 0.991$.
-\item Cortar 6 veces más la banda cuesta 0.009 en la mediana, pero una semilla más se atasca.
-\end{itemize}
+\end{columns}
 \end{frame}
 
 \begin{frame}{El pulso constante: un óptimo local, no un límite físico}
@@ -165,6 +210,15 @@ $5\pi$ & 3.27 & $3.5^\circ$ & \alert{0.996}\\
 \end{columns}
 \end{frame}
 
+\begin{frame}{Aporte: ¿cuánta fidelidad cuesta cada armónico?}
+\centering
+\includegraphics[width=0.72\linewidth]{../figuras/aporte_wc.png}
+\begin{itemize}
+\item PADMM-Warm: 0 armónicos $\to F=0.885$; \alert{1 armónico $\to 0.982$}; corte del paper (8) $\to 0.991$.
+\item Cortar 6 veces más la banda cuesta 0.009 en la mediana, pero una semilla más se atasca.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Variación total y banda no son la misma suavidad}
 \begin{itemize}
 \item Sin corte ($\omega_c=4.2$) la TV de PADMM-Warm baja a \alert{0.69}; con corte queda entre 0.96 y 1.16.
@@ -176,20 +230,22 @@ $5\pi$ & 3.27 & $3.5^\circ$ & \alert{0.996}\\
 \end{frame}
 
 \begin{frame}{Conclusiones}
-\begin{enumerate}
+\small
+\begin{enumerate}\setlength{\itemsep}{1pt}
 \item La Tabla I de Song para el qubit \alert{se reproduce exactamente}: fidelidad, intervalo, variación total y exceso de banda.
 \item El paper no escribe dos convenciones que cambian los números: \alert{corte en ciclos} y \alert{exceso sobre Fourier}.
 \item Los intervalos anchos vienen de semillas atascadas por simetría: mejor reportar mediana y fracción que converge.
 \item Un solo armónico da 0.982 contra 0.991 del paper, con una semilla atascada más.
 \item El 0.89 del pulso constante es un \alert{óptimo local}; un giro de $5\pi$ da 0.996.
 \item TV y corte de banda compiten entre sí.
+\item L-BFGS-B: dos semillas (giro de $7\pi$) dan el 97\,\% del exceso medio.
 \end{enumerate}
 \vspace{2pt}
-{\small Limitaciones: solo el qubit; sin Krotov, qutrit, dos qubits ni robustez. Uso de IA declarado en el informe.}
+{\footnotesize Limitaciones: solo el qubit; sin Krotov, qutrit, dos qubits ni robustez. IA declarada en el informe.}
 \end{frame}
 
 \begin{frame}[standout]
-Gracias\\[6pt]
+Cada frecuencia que le quitas al pulso\\cuesta fidelidad, y aquí está cuánto.\\[10pt]
 {\normalsize ¿Preguntas?}
 \end{frame}
 
