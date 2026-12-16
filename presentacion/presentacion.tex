@@ -63,17 +63,27 @@ U_N = \prod_{k} e^{-i\Delta t H_k}
 \qquad
 F=\left|\tfrac{\Tr(\sigma_x^\dagger U_N)}{2}\right|^2
 \]
-\vspace{4pt}
+\vspace{2pt}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\footnotesize
 \begin{itemize}
 \item Deriva $0.2\,\sigma_z$ siempre encendida; dos controles $u_x$, $u_y$.
 \item 40 tramos de $\Delta t=0.12$, $T=4.8$. Objetivo: compuerta X.
 \item Gradiente exacto con la derivada de Fréchet de $e^{A}$, verificado contra diferencias finitas: error $2\times10^{-9}$.
 \item Simulador: la ecuación de Schrödinger con NumPy/SciPy (Qiskit Aer trabaja con compuertas, no con pulsos). Comprobado con Runge-Kutta: diferencia $2\times10^{-16}$.
 \end{itemize}
+\end{column}
+\begin{column}{0.36\textwidth}
+\centering
+\includegraphics[height=0.42\textheight,trim=30 40 30 25,clip]{../figuras/pres_bloch_x.png}\\
+{\scriptsize La compuerta X es media vuelta: $|0\rangle\to|1\rangle$.}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Las cuatro reglas del pulso}
-\centering
+\centering\scriptsize
 \begin{tabular}{lll}
 \toprule
 Regla & En matemática & Para qué\\
@@ -84,11 +94,20 @@ Amplitud máxima & $|u|\le u_{\max}=4$ & El amplificador tiene tope\\
 Banda limitada & borrar Fourier $>\omega_c$ & El generador no hace frecuencias altas\\
 \bottomrule
 \end{tabular}
-\vspace{10pt}
+\vspace{4pt}
+\begin{columns}[c]
+\begin{column}{0.56\textwidth}
+\includegraphics[height=0.46\textheight,width=\linewidth,keepaspectratio]{../figuras/pres_reglas.png}\\
+{\tiny Pulso de ejemplo, solo para ilustrar cada regla.}
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
 \begin{itemize}
 \item Las dos primeras se castigan en el costo; las dos últimas el pulso final las cumple \alert{sí o sí}.
 \item $\omega_c=1.8$ en \alert{ciclos} por unidad de tiempo: deja pasar 8 armónicos de $1/T=0.208$.
 \end{itemize}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{PADMM: optimizar con restricciones que no se pueden derivar}
@@ -108,7 +127,7 @@ Banda limitada & borrar Fourier $>\omega_c$ & El generador no hace frecuencias a
 \end{frame}
 
 \begin{frame}{Replicación de la Tabla I (compuerta X, semillas del autor)}
-\centering\small
+\centering\scriptsize
 \begin{tabular}{lcccc}
 \toprule
 & \multicolumn{2}{c}{Fidelidad media [IC 95\%]} & \multicolumn{2}{c}{Variación total}\\
@@ -121,11 +140,20 @@ PADMM & 0.6306 [0.3581, 0.9032] & 0.6306 [0.3581, 0.9032] & 0.748 & 0.748\\
 PADMM-Warm & 0.8741 [0.6794, 1.0000] & 0.8741 [0.6794, 1.0000] & 1.043 & 1.043\\
 \bottomrule
 \end{tabular}
-\vspace{8pt}
+\vspace{2pt}
+\begin{columns}[c]
+\begin{column}{0.47\textwidth}
+\includegraphics[height=0.42\textheight,width=\linewidth,keepaspectratio]{../figuras/pres_compromiso.png}
+\end{column}
+\begin{column}{0.51\textwidth}
+\footnotesize
 \begin{itemize}
 \item \alert{Coincide en todos los decimales publicados}, también el exceso de banda (1.24 y 49.5).
 \item Diez semillas iguales al cuarto decimal: la implementación hace las mismas cuentas que la del autor.
+\item El compromiso a la vista: más fidelidad cuesta más saltos.
 \end{itemize}
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Cómo se corrió}
