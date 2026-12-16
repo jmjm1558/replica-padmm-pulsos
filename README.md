@@ -20,6 +20,7 @@ python figuras.py      # figuras/*.png (necesita las dos anteriores)
 python pulso_constante.py   # por qué el pulso constante se queda en F ~ 0.89
 python animacion.py    # figuras/bloch_semilla19.gif y .mp4: L-BFGS-B contra PADMM-Warm en la esfera de Bloch
 python video_replica.py     # figuras/replica_en_vivo.mp4: grabación de replicar.py a velocidad real (necesita ffmpeg)
+python puente_qiskit.py     # la U del mejor pulso como UnitaryGate en Qiskit Aer (pip install qiskit qiskit-aer)
 ```
 
 Las semillas son fijas: dos corridas dan exactamente los mismos números.
@@ -53,4 +54,7 @@ La coincidencia exacta indica que estas cuatro elecciones son las del autor:
 - Exceso de banda = suma de |coeficiente de rfft|^2 por encima del corte, en todos los canales.
   La energía en el tiempo, ||u - P_B(u)||^2, da unas 20 veces menos.
 
-Krotov, el qutrit y el entrelazador de dos qubits del paper no están incluidos.
+El qutrit y el entrelazador de dos qubits del paper no están incluidos. Krotov (`krotov_fila.py`, entorno
+aparte con QuTiP 4) no reproduce la fila del paper: con lambda_a = 0.25 llega a F = 1.0000 en las 10
+semillas (TV 2.36, exceso 6.7) contra F = 0.6456, TV 18.465 y exceso 58.2 publicados, y ningún
+lambda_a entre 0.02 y 4 baja la fidelidad media de 0.998.

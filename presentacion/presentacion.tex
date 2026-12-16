@@ -143,6 +143,32 @@ PADMM-Warm & 0.8741 [0.6794, 1.0000] & 0.8741 [0.6794, 1.0000] & 1.043 & 1.043\\
 \end{columns}
 \end{frame}
 
+\begin{frame}[fragile]{Del pulso al circuito: la compuerta corre en Qiskit Aer}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\small
+\begin{itemize}
+\item Se toma la $U_N$ del mejor pulso de PADMM-Warm (semilla 7).
+\item Se mete en un circuito como \texttt{UnitaryGate}, se aplica a $|0\rangle$ y se mide.
+\item Si $U_N\approx X$, debe salir $|1\rangle$ casi siempre.
+\end{itemize}
+\column{0.5\textwidth}
+\centering\small
+\begin{tabular}{lc}
+\toprule
+Cantidad & Valor\\
+\midrule
+Fidelidad $F$ del pulso & 0.9995\\
+$P(1)$, vector de estado & 0.9995\\
+$P(1)$, Aer, $10^5$ disparos & 0.9994\\
+\bottomrule
+\end{tabular}\\[6pt]
+{\footnotesize Error de muestreo $\approx 0.0001$.}
+\end{columns}
+\vspace{6pt}
+{\footnotesize $F$ promedia toda la compuerta y $P(1)$ mira un solo estado de entrada; cerca de X las dos coinciden. Código: \texttt{puente\_qiskit.py}.}
+\end{frame}
+
 \begin{frame}{Dos convenciones que el paper no escribe}
 \begin{itemize}
 \item Primera versión: semillas 20 a 29 y $\omega_c$ en radianes. PADMM daba \alert{0.479}, no 0.631.
@@ -241,7 +267,7 @@ $5\pi$ & 3.27 & $3.5^\circ$ & \alert{0.996}\\
 \item L-BFGS-B: dos semillas (giro de $7\pi$) dan el 97\,\% del exceso medio.
 \end{enumerate}
 \vspace{2pt}
-{\footnotesize Limitaciones: solo el qubit; sin Krotov, qutrit, dos qubits ni robustez. IA declarada en el informe.}
+{\footnotesize Limitaciones: solo el qubit; Krotov da $F=1$ y no el 0.6456 del paper; sin qutrit, dos qubits ni robustez. IA declarada en el informe.}
 \end{frame}
 
 \begin{frame}[standout]

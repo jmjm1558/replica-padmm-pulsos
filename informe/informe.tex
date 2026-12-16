@@ -75,7 +75,7 @@ F = \left|\frac{\Tr\!\left(U_{\mathrm{obj}}^\dagger U_N\right)}{d}\right|^2,\qqu
 
 La derivada de $U_N$ respecto a $u_m[k]$ es $(G_N\cdots G_{k+1})\,\partial G_k\,(G_{k-1}\cdots G_1)$, donde $\partial G_k$ es la derivada de Fréchet de la exponencial de matriz en la dirección $-i\Delta t H_m$ \cite{almohy}. Guardando los productos hacia adelante y hacia atrás, todo el gradiente cuesta del orden de $N$ exponenciales. Lo verifiqué contra diferencias finitas centradas en 20 componentes al azar: el error relativo máximo es $2\times10^{-9}$ (notebook, sección 2).
 
-\textbf{Simulador.} El curso propone Qiskit Aer, PennyLane o Stim, que simulan circuitos de compuertas. Este problema está un nivel más abajo: lo que se optimiza es la forma del pulso que produce la compuerta. Por eso el simulador es la propia ecuación de Schrödinger del qubit, resuelta con NumPy y SciPy \cite{numpy,scipy}, como en el paper. Para descartar un error en el propagador, la fidelidad de un pulso final se recalculó integrando la ecuación de Schrödinger con un Runge-Kutta adaptativo, sin exponenciales de matriz: las dos fidelidades difieren en $2\times10^{-16}$.
+\textbf{Simulador.} El curso propone Qiskit Aer, PennyLane o Stim, que simulan circuitos de compuertas. Este problema está un nivel más abajo: lo que se optimiza es la forma del pulso que produce la compuerta. Por eso el simulador es la propia ecuación de Schrödinger del qubit, resuelta con NumPy y SciPy \cite{numpy,scipy}, como en el paper. Para descartar un error en el propagador, la fidelidad de un pulso final se recalculó integrando la ecuación de Schrödinger con un Runge-Kutta adaptativo, sin exponenciales de matriz: las dos fidelidades difieren en $2\times10^{-16}$. Como puente con el nivel de circuitos, la evolución del mejor pulso de PADMM-Warm (semilla 7, $F=0.9995$) se cargó en Qiskit Aer como \texttt{UnitaryGate} y se aplicó a $|0\rangle$: la probabilidad de medir $|1\rangle$ es 0.9995 con el vector de estado y 0.9994 con $10^5$ disparos (\texttt{puente\_qiskit.py}).
 
 \subsection{Problema con restricciones}
 
@@ -103,7 +103,7 @@ GRAPE (descenso de gradiente con la caja de amplitud, 120 iteraciones) y L-BFGS-
 \item El corte $\omega_c$ en ciclos por unidad de tiempo. Con $T=4.8$ los armónicos son múltiplos de $1/T = 0.208$, así que $\omega_c=1.8$ deja pasar la constante y 8 armónicos.
 \item Exceso de banda $=\sum_{m}\sum_{f_k>\omega_c}|\tilde u_m(f_k)|^2$, con $\tilde u$ la transformada de Fourier discreta de cada canal (solo frecuencias positivas).
 \end{itemize}
-Quedan fuera Krotov (el paper usa el paquete \texttt{krotov}, que depende de QuTiP), el qutrit y el entrelazador de dos qubits.
+Quedan fuera el qutrit y el entrelazador de dos qubits. Krotov se intentó con el paquete \texttt{krotov} 1.3 (QuTiP 4.7, entorno aparte), 40 iteraciones y las mismas semillas, sin reproducir la fila del paper: con $\lambda_a=0.25$ llega a $F=1.0000$ en las 10 semillas con TV de 2.36 y exceso de 6.7, contra $F=0.6456$, TV de 18.465 y exceso de 58.2 publicados, y ningún $\lambda_a$ entre 0.02 y 4 baja la fidelidad media de 0.998 (\texttt{krotov\_fila.py}). El paper no da la forma de actualización ni la malla de tiempo de su corrida de Krotov.
 
 \section{Resultados de la replicación}
 
@@ -199,7 +199,7 @@ $\omega_c$ & Armónicos & $F$ & TV & $F>0.9$ & $F$ & TV & $F>0.9$\\
 
 \textbf{Limitaciones del simulador.} El qubit es un sistema cerrado: no hay decoherencia ($T_1$, $T_2$), ni niveles superiores donde se pueda fugar la población, ni la respuesta real del generador, que deforma el pulso antes de que llegue al qubit. Un pulso con $F=0.999$ aquí daría menos en un equipo. El corte de banda tampoco es un filtro físico: es una máscara sobre la FFT, que trata el pulso como periódico.
 
-\textbf{Limitaciones del método y del trabajo.} Solo la tarea de un qubit; sin Krotov, sin el qutrit con fuga y sin la tarea de dos qubits. Sin el análisis de robustez del paper (desintonía, error de amplitud y deriva). Diez semillas dan intervalos anchos; con las semillas atascadas identificadas, cien semillas darían una comparación de medias más firme.
+\textbf{Limitaciones del método y del trabajo.} Solo la tarea de un qubit; Krotov sin reproducir, sin el qutrit con fuga y sin la tarea de dos qubits. Sin el análisis de robustez del paper (desintonía, error de amplitud y deriva). Diez semillas dan intervalos anchos; con las semillas atascadas identificadas, cien semillas darían una comparación de medias más firme.
 
 \section{Conclusiones}
 
