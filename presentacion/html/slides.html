@@ -74,7 +74,7 @@
 
 <!-- 1. PORTADA -->
 <section class="slide">
-  <div class="top"><span><b>Computación Cuántica</b> · Proyecto 5</span><span>Replicación de un preprint</span></div>
+  <div class="top"><span><b>Computación Cuántica</b> · Proyecto 5</span><span>Introducción</span></div>
   <div class="grid" style="grid-template-columns: 1fr 640px; gap: 60px; flex: 1;">
     <div>
       <h1 style="font-size: 84px; margin-top: 80px;">Pulsos de control con restricciones para un qubit</h1>
@@ -88,9 +88,30 @@
   <div class="foot"><span><b>Juan Miguel Jiménez Mayorga</b> · prof. Alcides Montoya Cañola</span><span>Universidad Nacional de Colombia · 2026-II</span></div>
 </section>
 
+<!-- 3. EL PROBLEMA -->
+<section class="slide">
+  <div class="top"><span><b>El problema</b> · fidelidad contra lo que el equipo puede generar</span><span>Motivación <span class="num">2</span></span></div>
+  <h1>El pulso que da la mejor fidelidad no se puede generar</h1>
+  <div class="grid" style="grid-template-columns: 560px 1fr; flex: 1;">
+    <div>
+      <ul class="dot">
+        <li>Una compuerta real es un <b class="a">pulso</b> de microondas que hace girar al qubit.</li>
+        <li>GRAPE y L-BFGS-B maximizan la fidelidad y entregan pulsos con <b class="a">saltos</b> y frecuencias altas.</li>
+        <li>El generador tiene ancho de banda finito: filtrar después baja la fidelidad sin control.</li>
+        <li>Song mete las restricciones <b class="p">dentro</b> de la optimización.</li>
+      </ul>
+    </div>
+    <div class="card w">
+      <h2>Misma compuerta X, mismo pulso inicial (semilla 7)</h2>
+      <img class="fig" src="../../figuras/pulsos_semilla7.png" style="margin-top:14px">
+      <p class="cap"><span class="a"><b>Naranja</b></span>: L-BFGS-B, sin restricciones. <span class="y"><b>Amarillo</b></span>: PADMM-Warm, con restricciones. A la derecha, el espectro: con restricciones no hay nada arriba del corte.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 2. EL PAPER -->
 <section class="slide">
-  <div class="top"><span><b>El paper</b> · qué es y de dónde viene</span><span>Contexto <span class="num">2</span></span></div>
+  <div class="top"><span><b>El paper</b> · qué es y de dónde viene</span><span>Contexto del paper <span class="num">3</span></span></div>
   <h1>Verificar un preprint: su tabla, hasta el último decimal</h1>
   <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; flex: 1;">
     <div class="card">
@@ -121,30 +142,9 @@
   <div class="quote" style="margin-top: 28px;">Lo que hice: reprogramarlo desde cero, sin su código, y comprobar sus números.</div>
 </section>
 
-<!-- 3. EL PROBLEMA -->
-<section class="slide">
-  <div class="top"><span><b>El problema</b> · fidelidad contra lo que el equipo puede generar</span><span>Problema <span class="num">3</span></span></div>
-  <h1>El pulso que da la mejor fidelidad no se puede generar</h1>
-  <div class="grid" style="grid-template-columns: 560px 1fr; flex: 1;">
-    <div>
-      <ul class="dot">
-        <li>Una compuerta real es un <b class="a">pulso</b> de microondas que hace girar al qubit.</li>
-        <li>GRAPE y L-BFGS-B maximizan la fidelidad y entregan pulsos con <b class="a">saltos</b> y frecuencias altas.</li>
-        <li>El generador tiene ancho de banda finito: filtrar después baja la fidelidad sin control.</li>
-        <li>Song mete las restricciones <b class="p">dentro</b> de la optimización.</li>
-      </ul>
-    </div>
-    <div class="card w">
-      <h2>Misma compuerta X, mismo pulso inicial (semilla 7)</h2>
-      <img class="fig" src="../../figuras/pulsos_semilla7.png" style="margin-top:14px">
-      <p class="cap"><span class="a"><b>Naranja</b></span>: L-BFGS-B, sin restricciones. <span class="y"><b>Amarillo</b></span>: PADMM-Warm, con restricciones. A la derecha, el espectro: con restricciones no hay nada arriba del corte.</p>
-    </div>
-  </div>
-</section>
-
 <!-- 4. EL MODELO -->
 <section class="slide">
-  <div class="top"><span><b>Modelo</b> · un qubit, una deriva y dos controles</span><span>Métodos <span class="num">4</span></span></div>
+  <div class="top"><span><b>Modelo</b> · un qubit, una deriva y dos controles</span><span>Contexto del paper <span class="num">4</span></span></div>
   <div class="grid" style="grid-template-columns: 1fr 560px; flex: 1; margin-top: 34px;">
     <div style="display:flex; flex-direction:column; gap: 30px; justify-content:center;">
       <div class="math" style="padding: 40px 40px;">
@@ -167,7 +167,7 @@
 
 <!-- 5. LAS CUATRO REGLAS -->
 <section class="slide">
-  <div class="top"><span><b>Restricciones</b> · lo que el equipo exige</span><span>Métodos <span class="num">5</span></span></div>
+  <div class="top"><span><b>Restricciones</b> · lo que el equipo exige</span><span>Contexto del paper <span class="num">5</span></span></div>
   <h1>Las cuatro reglas del pulso</h1>
   <div class="grid" style="grid-template-columns: 1fr 820px; flex: 1;">
     <div class="grid r4" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; margin-top: 0; gap: 22px;">
@@ -185,7 +185,7 @@
 
 <!-- 6. PADMM -->
 <section class="slide">
-  <div class="top"><span><b>PADMM</b> · optimizar con reglas que no se pueden derivar</span><span>Métodos <span class="num">6</span></span></div>
+  <div class="top"><span><b>PADMM</b> · optimizar con reglas que no se pueden derivar</span><span>Contexto del paper <span class="num">6</span></span></div>
   <div class="math" style="margin-top: 32px;">
     <div class="f" style="font-size: 34px;">min 1 − F(u) + λ₁‖u‖₁ + λ_TV‖Du‖₁ &nbsp; con &nbsp; |u| ≤ 4, &nbsp; sin frecuencias &gt; ωc</div>
     <p>Sin reglas de forma: GRAPE (paso fijo cuesta arriba en F) y L-BFGS-B (SciPy, estima la curvatura). Solo respetan |u| ≤ 4.</p>
@@ -199,9 +199,54 @@
   <div class="quote" style="margin-top: 26px; border-color: var(--y);"><b>PADMM-Warm</b>: 25 iteraciones de GRAPE para acercarse, y después PADMM con las reglas.</div>
 </section>
 
+<!-- 8. CÓMO SE CORRIÓ Y QISKIT -->
+<section class="slide">
+  <div class="top"><span><b>Ejecución</b> · del portátil al circuito</span><span>Reproducción <span class="num">7</span></span></div>
+  <h1>Cómo se corrió, y la compuerta en Qiskit Aer</h1>
+  <div class="grid" style="grid-template-columns: 1.15fr 1fr; flex: 1;">
+    <div class="card w" style="display:flex; flex-direction:column;">
+      <img class="fig" src="../../figuras/replica_en_vivo.png" style="border-radius:8px;">
+      <p class="cap">Intel Core 7 240H, 16 hilos, sin GPU (con matrices 2×2 la GPU no ayuda). 4 métodos × 10 semillas, una por núcleo: <b>unos 30 s</b>. Código: github.com/jmjm1558/replica-padmm-pulsos</p>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div class="step">DEL PULSO AL CIRCUITO</div>
+      <p>La U del mejor pulso de PADMM-Warm (semilla 7) entra a un circuito como <span class="pill">UnitaryGate</span>, se aplica a |0⟩ y se mide. Si U ≈ X, debe salir |1⟩.</p>
+      <table class="t" style="margin-top: 22px;">
+        <tr><th>Cantidad</th><th>Valor</th></tr>
+        <tr><td>Fidelidad F del pulso</td><td class="n">0.9995</td></tr>
+        <tr><td>P(1), vector de estado</td><td class="n">0.9995</td></tr>
+        <tr class="hl"><td>P(1), Aer, 10⁵ disparos</td><td class="n">0.9994</td></tr>
+      </table>
+      <p class="cap" style="margin-top:auto">Aer simula compuertas, no pulsos: por eso el pulso se simula aparte. Error de muestreo ≈ 0.0001.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. DOS CONVENCIONES -->
+<section class="slide">
+  <div class="top"><span><b>Lo que el paper no dice</b> · y cómo se dedujo</span><span>Reproducción <span class="num">8</span></span></div>
+  <h1>Dos convenciones que el paper no escribe</h1>
+  <div class="grid" style="grid-template-columns: 1fr 1fr; flex: 1;">
+    <div class="card">
+      <div class="step">1 · EL CORTE ωc</div>
+      <p class="muted">Primera versión: semillas 20 a 29 y ωc en radianes. PADMM daba</p>
+      <div class="eq" style="margin: 14px 0;"><span class="big a">0.479</span><span class="arrow">≠</span><span class="big">0.631</span></div>
+      <p>La v1 sí trae las semillas {3, 7, 11, 19, 23, 29, 31, 37, 41, 43}. Con ellas, ωc = 11 rad reproducía PADMM, y <b class="mono">1.8 × 2π = 11.3</b>.</p>
+      <p style="margin-top:14px">⇒ el corte está en <b class="a">ciclos por unidad de tiempo</b>: 8 armónicos, no 1.</p>
+    </div>
+    <div class="card">
+      <div class="step">2 · EL EXCESO DE BANDA</div>
+      <p class="muted">Medido sobre el pulso en el tiempo, el exceso salía</p>
+      <div class="eq" style="margin: 14px 0;"><span class="big a">20.6×</span><span style="font-size:26px" class="muted">menor en los dos métodos sin restricción</span></div>
+      <p>El paper no da la fórmula. Sumando |coeficiente de Fourier|² arriba del corte salen exactos 1.24 y 49.5.</p>
+      <p style="margin-top:14px">⇒ se mide sobre los <b class="a">coeficientes de Fourier</b>, no sobre el pulso en el tiempo.</p>
+    </div>
+  </div>
+</section>
+
 <!-- 7. TABLA I -->
 <section class="slide">
-  <div class="top"><span><b>Replicación</b> · compuerta X, 10 semillas del autor</span><span>Resultado principal <span class="num">7</span></span></div>
+  <div class="top"><span><b>Replicación</b> · compuerta X, 10 semillas del autor</span><span>Semejanza con el paper <span class="num">9</span></span></div>
   <h1>La Tabla I sale igual en todos los decimales, salvo Krotov</h1>
   <div class="grid" style="grid-template-columns: 1fr 640px; flex: 1;">
     <div>
@@ -226,54 +271,9 @@
   </div>
 </section>
 
-<!-- 8. CÓMO SE CORRIÓ Y QISKIT -->
-<section class="slide">
-  <div class="top"><span><b>Ejecución</b> · del portátil al circuito</span><span>Replicación <span class="num">8</span></span></div>
-  <h1>Cómo se corrió, y la compuerta en Qiskit Aer</h1>
-  <div class="grid" style="grid-template-columns: 1.15fr 1fr; flex: 1;">
-    <div class="card w" style="display:flex; flex-direction:column;">
-      <img class="fig" src="../../figuras/replica_en_vivo.png" style="border-radius:8px;">
-      <p class="cap">Intel Core 7 240H, 16 hilos, sin GPU (con matrices 2×2 la GPU no ayuda). 4 métodos × 10 semillas, una por núcleo: <b>unos 30 s</b>. Código: github.com/jmjm1558/replica-padmm-pulsos</p>
-    </div>
-    <div class="card" style="display:flex; flex-direction:column;">
-      <div class="step">DEL PULSO AL CIRCUITO</div>
-      <p>La U del mejor pulso de PADMM-Warm (semilla 7) entra a un circuito como <span class="pill">UnitaryGate</span>, se aplica a |0⟩ y se mide. Si U ≈ X, debe salir |1⟩.</p>
-      <table class="t" style="margin-top: 22px;">
-        <tr><th>Cantidad</th><th>Valor</th></tr>
-        <tr><td>Fidelidad F del pulso</td><td class="n">0.9995</td></tr>
-        <tr><td>P(1), vector de estado</td><td class="n">0.9995</td></tr>
-        <tr class="hl"><td>P(1), Aer, 10⁵ disparos</td><td class="n">0.9994</td></tr>
-      </table>
-      <p class="cap" style="margin-top:auto">Aer simula compuertas, no pulsos: por eso el pulso se simula aparte. Error de muestreo ≈ 0.0001.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 9. DOS CONVENCIONES -->
-<section class="slide">
-  <div class="top"><span><b>Lo que el paper no dice</b> · y cómo se dedujo</span><span>Replicación <span class="num">9</span></span></div>
-  <h1>Dos convenciones que el paper no escribe</h1>
-  <div class="grid" style="grid-template-columns: 1fr 1fr; flex: 1;">
-    <div class="card">
-      <div class="step">1 · EL CORTE ωc</div>
-      <p class="muted">Primera versión: semillas 20 a 29 y ωc en radianes. PADMM daba</p>
-      <div class="eq" style="margin: 14px 0;"><span class="big a">0.479</span><span class="arrow">≠</span><span class="big">0.631</span></div>
-      <p>La v1 sí trae las semillas {3, 7, 11, 19, 23, 29, 31, 37, 41, 43}. Con ellas, ωc = 11 rad reproducía PADMM, y <b class="mono">1.8 × 2π = 11.3</b>.</p>
-      <p style="margin-top:14px">⇒ el corte está en <b class="a">ciclos por unidad de tiempo</b>: 8 armónicos, no 1.</p>
-    </div>
-    <div class="card">
-      <div class="step">2 · EL EXCESO DE BANDA</div>
-      <p class="muted">Medido sobre el pulso en el tiempo, el exceso salía</p>
-      <div class="eq" style="margin: 14px 0;"><span class="big a">20.6×</span><span style="font-size:26px" class="muted">menor en los dos métodos sin restricción</span></div>
-      <p>El paper no da la fórmula. Sumando |coeficiente de Fourier|² arriba del corte salen exactos 1.24 y 49.5.</p>
-      <p style="margin-top:14px">⇒ se mide sobre los <b class="a">coeficientes de Fourier</b>, no sobre el pulso en el tiempo.</p>
-    </div>
-  </div>
-</section>
-
 <!-- 10. INTERVALOS ANCHOS -->
 <section class="slide">
-  <div class="top"><span><b>Hallazgo</b> · semillas atascadas</span><span>Análisis <span class="num">10</span></span></div>
+  <div class="top"><span><b>Hallazgo</b> · semillas atascadas</span><span>Semejanza con el paper <span class="num">10</span></span></div>
   <h1>Por qué los intervalos son tan anchos</h1>
   <div class="grid" style="grid-template-columns: 1fr 640px; flex: 1;">
     <div class="card w"><img class="fig" src="../../figuras/replicacion.png"><p class="cap">Cada punto claro es una semilla. No es ruido: la distribución tiene dos grupos.</p></div>
@@ -293,7 +293,7 @@
 
 <!-- 11. DOS CAMINOS -->
 <section class="slide">
-  <div class="top"><span><b>Hallazgo</b> · el exceso de L-BFGS-B</span><span>Análisis <span class="num">11</span></span></div>
+  <div class="top"><span><b>Hallazgo</b> · el exceso de L-BFGS-B</span><span>Semejanza con el paper <span class="num">11</span></span></div>
   <h1>Dos caminos a la misma X (semilla 19)</h1>
   <div class="grid" style="grid-template-columns: 1fr 600px; flex: 1;">
     <div class="card w"><img class="fig" src="../../figuras/bloch_semilla19.png"></div>
@@ -310,7 +310,7 @@
 
 <!-- 12. PULSO CONSTANTE -->
 <section class="slide">
-  <div class="top"><span><b>Hallazgo</b> · el 0.89 no es un límite</span><span>Análisis <span class="num">12</span></span></div>
+  <div class="top"><span><b>Hallazgo</b> · el 0.89 no es un límite</span><span>Semejanza con el paper <span class="num">12</span></span></div>
   <h1>El pulso constante: un óptimo local, no un límite físico</h1>
   <div class="grid" style="grid-template-columns: 1fr 1fr; flex: 1;">
     <div>
@@ -335,7 +335,7 @@
 
 <!-- 13. APORTE -->
 <section class="slide">
-  <div class="top"><span><b>Aporte propio</b> · barrido del corte de banda</span><span>Aporte <span class="num">13</span></span></div>
+  <div class="top"><span><b>Aporte propio</b> · barrido del corte de banda</span><span>Aporte propio <span class="num">13</span></span></div>
   <h1>¿Cuánta fidelidad cuesta cada armónico?</h1>
   <div class="card w" style="margin-top: 24px;"><img class="fig" src="../../figuras/aporte_wc.png" style="width: 78%; margin: 0 auto;"></div>
   <div class="stats" style="margin-top: 24px;">
@@ -348,7 +348,7 @@
 
 <!-- 14. TV Y BANDA -->
 <section class="slide s14">
-  <div class="top"><span><b>Aporte propio</b> · dos ideas de suavidad</span><span>Aporte <span class="num">14</span></span></div>
+  <div class="top"><span><b>Aporte propio</b> · dos ideas de suavidad</span><span>Aporte propio <span class="num">14</span></span></div>
   <h1>Variación total y banda no son la misma suavidad</h1>
   <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; margin-top: 60px; height: 420px;">
     <div class="card"><div class="step">SIN CORTE (ωc = 4.2)</div><div class="big v">0.69</div><p class="cap">TV de PADMM-Warm. Con corte queda entre 0.96 y 1.16.</p></div>
@@ -360,7 +360,7 @@
 
 <!-- 15. CONCLUSIONES -->
 <section class="slide">
-  <div class="top"><span><b>Conclusiones</b></span><span>Cierre <span class="num">15</span></span></div>
+  <div class="top"><span><b>Conclusiones</b></span><span>Conclusiones <span class="num">15</span></span></div>
   <div class="grid" style="grid-template-columns: 1fr 1fr; flex: 1; margin-top: 34px;">
     <div class="card">
       <div class="step">RÉPLICA</div>
@@ -381,6 +381,20 @@
     </div>
   </div>
   <p class="cap" style="margin-top: 22px; font-size: 21px;"><b>Limitaciones:</b> solo el qubit; Krotov (paquete del paper) da F = 1 y no el 0.6456 publicado; sin qutrit, dos qubits ni robustez. Uso de IA declarado en el informe.</p>
+</section>
+
+<!-- N. PROBLEMA ABIERTO -->
+<section class="slide">
+  <div class="top"><span><b>A qué da pie</b> · lo que queda sin resolver</span><span>Problema abierto <span class="num">16</span></span></div>
+  <h1>Problemas abiertos</h1>
+  <div class="grid" style="grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; flex: 1; gap: 24px;">
+    <div class="card"><div class="step">DEL PAPER</div><h2>¿Por qué Krotov da 0.6456?</h2><p class="cap">Con el paquete que cita el autor sale F = 1. Falta algo no publicado; el código está "disponible a pedido".</p></div>
+    <div class="card"><div class="step">DEL PAPER</div><h2>Qutrit y dos qubits</h2><p class="cap">El paper los reporta y aquí no se replicaron. En el qutrit entra la fuga al nivel 2, típica de los transmones.</p></div>
+    <div class="card"><div class="step">HARDWARE</div><h2>¿Funciona en un equipo real?</h2><p class="cap">Sistema cerrado, sin decoherencia, y un corte de Fourier ideal en vez de la respuesta medida del generador.</p></div>
+    <div class="card"><div class="step">MÉTODO</div><h2>Convergencia sin garantía</h2><p class="cap">La fidelidad no es convexa: ADMM inexacto no hereda las garantías del caso convexo.</p></div>
+    <div class="card"><div class="step">MÉTODO</div><h2>Semillas atascadas</h2><p class="cap">Arrancar desde un pulso casi nulo deja U ≈ I y gradiente ≈ 0. ¿Qué pulso inicial lo evita?</p></div>
+    <div class="card"><div class="step">HARDWARE</div><h2>¿TV o corte de banda?</h2><p class="cap">Compiten entre sí. Cuál usar depende de la limitación real del generador.</p></div>
+  </div>
 </section>
 
 <!-- 16. CIERRE -->
