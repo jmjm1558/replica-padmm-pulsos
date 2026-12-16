@@ -55,6 +55,7 @@
   .card p, .card li { font-size: 27px; }
   .card .cap { font-size: 21px; }
   table.t tr.hl td { background: #FFF3D6; }
+  table.t tr.kr td { color: var(--muted); border-top: 1.5px dashed var(--line); }
   .sw { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 10px; vertical-align: 1px; }
   .foot { position: absolute; left: 88px; right: 88px; bottom: 40px; display: flex; justify-content: space-between; font-size: 20px; color: var(--muted); }
   .foot b { color: var(--ink); }
@@ -201,7 +202,7 @@
 <!-- 7. TABLA I -->
 <section class="slide">
   <div class="top"><span><b>Replicación</b> · compuerta X, 10 semillas del autor</span><span>Resultado principal <span class="num">7</span></span></div>
-  <h1>La Tabla I sale igual en todos los decimales</h1>
+  <h1>La Tabla I sale igual en todos los decimales, salvo Krotov</h1>
   <div class="grid" style="grid-template-columns: 1fr 640px; flex: 1;">
     <div>
       <table class="t">
@@ -210,10 +211,12 @@
         <tr><td><span class="sw" style="background:#f47230"></span>L-BFGS-B</td><td class="n">1.0000</td><td class="n">1.0000</td><td class="n">2.958</td><td class="n">2.958</td></tr>
         <tr><td><span class="sw" style="background:#00b894"></span>PADMM</td><td class="n">0.6306 [0.3581, 0.9032]</td><td class="n">0.6306 [0.3581, 0.9032]</td><td class="n">0.748</td><td class="n">0.748</td></tr>
         <tr class="hl"><td><span class="sw" style="background:#f2a600"></span>PADMM-Warm</td><td class="n">0.8741 [0.6794, 1.0000]</td><td class="n">0.8741 [0.6794, 1.0000]</td><td class="n">1.043</td><td class="n">1.043</td></tr>
+              <tr class="kr"><td><span class="sw" style="background:#9A9FA6"></span>Krotov</td><td class="n">0.6456 [0.4102, 0.8809]</td><td class="n">1.0000 · <span style="color:#E2572B;font-weight:700">no reproduce</span></td><td class="n">18.465</td><td class="n">2.359</td></tr>
       </table>
       <ul class="dot" style="margin-top: 22px;">
         <li>También el exceso de banda: <b class="mono">1.24</b> y <b class="mono">49.5</b>.</li>
-        <li>Las 10 semillas iguales al cuarto decimal: hago las mismas cuentas que el autor.</li>
+        <li>4 de 5 métodos iguales: las 10 semillas coinciden al cuarto decimal.</li>
+        <li><b>Krotov</b>, con el mismo paquete del autor (krotov 1.3): F = 1 en las 10 semillas, con cualquier λa de 0.02 a 4. Su corrida tiene algo no publicado.</li>
       </ul>
     </div>
     <div class="card w">
