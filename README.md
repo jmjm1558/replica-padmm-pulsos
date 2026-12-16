@@ -27,8 +27,6 @@ Las semillas son fijas: dos corridas dan exactamente los mismos números.
 ## Archivos
 
 - `replicacion.ipynb`: notebook completo, con la verificación del gradiente.
-- `estudio.ipynb`: el mismo trabajo reconstruido paso a paso para estudiarlo (12 secciones, de la esfera
-  de Bloch al barrido de wc), con una pregunta de control al final de cada una. Corre en 1 minuto.
 - `pulsos/modelo.py`: Hamiltoniano, evolución por tramos, fidelidad y gradiente exacto.
 - `pulsos/restricciones.py`: caja, corte de Fourier, umbral suave, variación total.
 - `pulsos/optimizadores.py`: GRAPE, L-BFGS-B, PADMM y PADMM-Warm.
